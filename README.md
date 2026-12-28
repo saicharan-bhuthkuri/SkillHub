@@ -8,7 +8,7 @@
 
 A curated, chronologically organized collection of my **internships, certifications, achievements, courses, hackathons, workshops, and projects**.
 
-![Records](https://img.shields.io/badge/Records-53-2563EB?style=for-the-badge) ![Categories](https://img.shields.io/badge/Categories-6-0EA5E9?style=for-the-badge) ![Months](https://img.shields.io/badge/Active%20Months-5-10B981?style=for-the-badge) ![Storage](https://img.shields.io/badge/Size-40.67%20MB-6366F1?style=for-the-badge) ![Status](https://img.shields.io/badge/Updated-Dec%2028%2C%202026-16A34A?style=for-the-badge)
+![Records](https://img.shields.io/badge/Records-55-2563EB?style=for-the-badge) ![Categories](https://img.shields.io/badge/Categories-6-0EA5E9?style=for-the-badge) ![Months](https://img.shields.io/badge/Active%20Months-5-10B981?style=for-the-badge) ![Storage](https://img.shields.io/badge/Size-41.34%20MB-6366F1?style=for-the-badge) ![Status](https://img.shields.io/badge/Updated-Dec%2028%2C%202026-16A34A?style=for-the-badge)
 
 🚀 **[Hackathons](Hackathons/)** · 📚 **[Courses](Courses/)** · 💼 **[Internships](Internships/)** · 🏅 **[Certifications](Certifications/)** · 🛠 **[Workshops](Workshops/)** · 💻 **[Projects](Projects/)**
 
@@ -35,13 +35,13 @@ A curated, chronologically organized collection of my **internships, certificati
 
 | Total Records | Categories | Active Categories | Active Months | Total Storage | Last Updated |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **53** | **6** | **4** (+ 2 ready) | **5** (Jul–Dec 2026) | **40.67 MB** | **Dec 28, 2026** |
+| **55** | **6** | **4** (+ 2 ready) | **5** (Jul–Dec 2026) | **41.34 MB** | **Dec 28, 2026** |
 
 > **Executive Highlights**
 > - **Hackathon Streak:** **21 verified certificates** across July–October 2026, including **2nd Place at TRINETRA Hackathon** (LPU) and **Final Round Qualifier at VJ Hackathon 2K26** (10,000+ registrations).
 > - **Learning & AI Credentials:** **24 course certificates** across August–December 2026 (IBM Generative AI Engineering 16-course, IBM RAG & Agentic AI 8-course, IBM SkillsBuild, OpenAI Academy, Kaggle × 5, IndiaAI/Simplilearn, HP LIFE × 9, IndiaDigital × 5) plus **Ahrefs AEO Certification — Top Scorer**.
-> - **Internships:** **2 active YuvaIntern Winter Internships** (Cyber Security — Weeks 1–4 reports complete + Offer Letter; SEO — Offer Letter).
-> - **100% Clean & Verified:** All **53 records** verified for **zero duplicates** and **zero broken links**.
+> - **Internships (8 files):** **Cyber Security Winter Internship** (Weeks 1–4 complete + Offer Letter) and **SEO Winter Internship** (Weeks 1–2 complete + Offer Letter).
+> - **100% Clean & Verified:** All **55 records** verified for **zero duplicates** and **zero broken links**.
 
 ---
 
@@ -51,13 +51,13 @@ A curated, chronologically organized collection of my **internships, certificati
 
 | Category | Folder | Files | Volume | Share | Size (KB) | Size Share |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: |
-| **Courses** | [`Courses`](Courses/README.md) | 24 | `████████████` | 45.3% | 6783.6 | 16.3% |
-| **Hackathons** | [`Hackathons`](Hackathons/README.md) | 21 | `██████████░░` | 39.6% | 31184.5 | 74.9% |
-| **Internships** | [`Internships`](Internships/README.md) | 6 | `███░░░░░░░░░` | 11.3% | 1805.7 | 4.3% |
-| **Certifications & Achievements** | [`Certifications`](Certifications/README.md) | 2 | `█░░░░░░░░░░░` | 3.8% | 1871.4 | 4.5% |
+| **Courses** | [`Courses`](Courses/README.md) | 24 | `████████████` | 43.6% | 6783.6 | 16% |
+| **Hackathons** | [`Hackathons`](Hackathons/README.md) | 21 | `██████████░░` | 38.2% | 31184.5 | 73.7% |
+| **Internships** | [`Internships`](Internships/README.md) | 8 | `████░░░░░░░░` | 14.5% | 2494.6 | 5.9% |
+| **Certifications & Achievements** | [`Certifications`](Certifications/README.md) | 2 | `█░░░░░░░░░░░` | 3.6% | 1871.4 | 4.4% |
 | **Workshops** | [`Workshops`](Workshops/README.md) | 0 | `░░░░░░░░░░░░` | 0% | 0 | 0% |
 | **Projects** | [`Projects`](Projects/README.md) | 0 | `░░░░░░░░░░░░` | 0% | 0 | 0% |
-| **TOTAL** | **All 6 Folders** | **53** | | **100.0%** | **41645.1** | **100.0%** |
+| **TOTAL** | **All 6 Folders** | **55** | | **100.0%** | **42334** | **100.0%** |
 
 ---
 
@@ -67,11 +67,11 @@ A curated, chronologically organized collection of my **internships, certificati
 
 | Month | Files | Volume | Share | Size (KB) | Breakdown |
 | :--- | :---: | :--- | :---: | :---: | :--- |
-| **July 2026** | 6 | `███░░░░░░░░░` | 11.3% | 10225.3 | Certifications (1), Hackathons (5) |
-| **August 2026** | 11 | `██████░░░░░░` | 20.8% | 5561.1 | Courses (8), Hackathons (3) |
-| **September 2026** | 3 | `██░░░░░░░░░░` | 5.7% | 2950.5 | Courses (1), Hackathons (2) |
-| **October 2026** | 12 | `███████░░░░░` | 22.6% | 15746.2 | Courses (1), Hackathons (11) |
-| **December 2026** | 21 | `████████████` | 39.6% | 7162.1 | Certifications (1), Courses (14), Internships (6) |
+| **July 2026** | 6 | `███░░░░░░░░░` | 10.9% | 10225.3 | Certifications (1), Hackathons (5) |
+| **August 2026** | 11 | `██████░░░░░░` | 20% | 5561.1 | Courses (8), Hackathons (3) |
+| **September 2026** | 3 | `██░░░░░░░░░░` | 5.5% | 2950.5 | Courses (1), Hackathons (2) |
+| **October 2026** | 12 | `██████░░░░░░` | 21.8% | 15746.2 | Courses (1), Hackathons (11) |
+| **December 2026** | 23 | `████████████` | 41.8% | 7851 | Certifications (1), Courses (14), Internships (8) |
 
 ---
 
@@ -88,7 +88,7 @@ A curated, chronologically organized collection of my **internships, certificati
 | **VJ Hackathon 2K26 (6th Edition)** | Hackathons | 14–15 Oct 2026 | VNRVJIET, Hyderabad | **Final Round Qualifier** (10,000+ registrations) |
 | **Ahrefs AEO Certification** | Certifications | 27 Dec 2026 | Ahrefs | **Top Scorer** (Valid till 27 Dec 2027) |
 | **Cyber Security Winter Internship** | Internships | Dec 2026 – Jan 2027 | YuvaIntern | Weeks 1–4 Reports + Offer Letter |
-| **SEO Winter Internship** | Internships | Dec 2026 – Jan 2027 | YuvaIntern | Offer Letter (In Progress) |
+| **SEO Winter Internship** | Internships | Dec 2026 – Jan 2027 | YuvaIntern | Weeks 1–2 Reports + Offer Letter |
 
 ---
 
@@ -98,11 +98,11 @@ A curated, chronologically organized collection of my **internships, certificati
 
 | Format | Count | Share (%) | Total Size (KB) |
 | :--- | :---: | :---: | :---: |
-| `PNG` | 24 | 45.3% | 33465.7 |
-| `PDF` | 15 | 28.3% | 5206.2 |
-| `JPG` | 10 | 18.9% | 1555.1 |
-| `DOCX` | 4 | 7.5% | 1418.2 |
-| **TOTAL** | **53** | **100.0%** | **41645.1** |
+| `PNG` | 24 | 43.6% | 33465.7 |
+| `PDF` | 15 | 27.3% | 5206.2 |
+| `JPG` | 10 | 18.2% | 1555.1 |
+| `DOCX` | 6 | 10.9% | 2107.1 |
+| **TOTAL** | **55** | **100.0%** | **42334** |
 
 ---
 
@@ -130,7 +130,9 @@ SkillHub/
 ├── Internships/
 │   ├── README.md
 │   └── 2026/
-│       └── December/             # 2 YuvaIntern internships (Offer Letters + Reports)
+│       └── December/
+│           ├── Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027/  # Offer Letter + Weeks 1–4
+│           └── SEO Winter Internship - 28 Dec 2026 – 25 Jan 2027/              # Offer Letter + Weeks 1–2
 ├── Certifications/               # Certifications & Achievements combined
 │   ├── README.md
 │   └── 2026/
@@ -210,7 +212,7 @@ SkillHub/
 </details>
 
 <details>
-<summary><strong>Internships</strong> — 6 files (1805.7 KB) · <code>Internships/</code></summary>
+<summary><strong>Internships</strong> — 8 files (2494.6 KB) · <code>Internships/</code></summary>
 
 | # | Folder | File Name | Type | Size (KB) |
 | :-: | :--- | :--- | :---: | :---: |
@@ -220,6 +222,8 @@ SkillHub/
 | 4 | `Internships/2026/December/Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027` | [Week_3_Check_a_Websites_Security.docx](Internships/2026/December/Cyber%20Security%20Winter%20Internship%20-%20%2028%20Dec%202026%20%E2%80%93%2025%20Jan%202027/Week_3_Check_a_Websites_Security.docx) | `DOCX` | 742.1 |
 | 5 | `Internships/2026/December/Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027` | [Week_4_Study_a_Breach_and_Write_a_Policy.docx](Internships/2026/December/Cyber%20Security%20Winter%20Internship%20-%20%2028%20Dec%202026%20%E2%80%93%2025%20Jan%202027/Week_4_Study_a_Breach_and_Write_a_Policy.docx) | `DOCX` | 9.1 |
 | 6 | `Internships/2026/December/SEO Winter Internship - 28 Dec 2026 – 25 Jan 2027` | [Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf](Internships/2026/December/SEO%20Winter%20Internship%20-%2028%20Dec%202026%20%E2%80%93%2025%20Jan%202027/Internship%20Offer%20Letter%20-%20SEO%20Winter%20Internship%20-%20YuvaIntern%20-%20Sai%20Charan%20Bhuthkuri.pdf) | `PDF` | 193.8 |
+| 7 | `Internships/2026/December/SEO Winter Internship - 28 Dec 2026 – 25 Jan 2027` | [Week_1_How_Search_Works.docx](Internships/2026/December/SEO%20Winter%20Internship%20-%2028%20Dec%202026%20%E2%80%93%2025%20Jan%202027/Week_1_How_Search_Works.docx) | `DOCX` | 668.5 |
+| 8 | `Internships/2026/December/SEO Winter Internship - 28 Dec 2026 – 25 Jan 2027` | [Week_2_Keyword_Research.docx](Internships/2026/December/SEO%20Winter%20Internship%20-%2028%20Dec%202026%20%E2%80%93%2025%20Jan%202027/Week_2_Keyword_Research.docx) | `DOCX` | 20.3 |
 
 </details>
 
@@ -240,8 +244,6 @@ SkillHub/
 ## 🛠 Changelog & Maintenance Notes
 
 ### December 28, 2026
-- Added **10 new course certificates** sorted by printed issue date:
-  - `Courses/2026/August/` (8): IBM Generative AI Engineering (16 courses), IBM RAG and Agentic AI (8 courses), IBM SkillsBuild AI Fundamentals, OpenAI Academy AI Foundations, Kaggle × 4 (Feature Engineering, Intermediate ML, Deep Learning, ML Explainability).
-  - `Courses/2026/September/` (1): Kaggle Intro to Machine Learning.
-  - `Courses/2026/October/` (1): IndiaAI & Simplilearn SkillUP — YUVA AI FOR ALL (undated).
+- Added **SEO Winter Internship** reports: **Week 1** (*How Search Works*, with 4 live Google SERP screenshots) and **Week 2** (*Keyword Research*, 10 seed keywords, 25-keyword table & 5 topic clusters).
+- Added **10 new course certificates** sorted by printed issue date (8 August, 1 September, 1 undated in October).
 - Renamed repository from `YuvaIntern` to **`SkillHub`**, organized everything by **category → year → month**, merged `Achievements/` into `Certifications/`, removed 6 empty legacy folders & 10 exact duplicates, and added clickable `Repo Path` links to all 13 READMEs.
