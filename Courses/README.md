@@ -6,9 +6,9 @@
 
 **Repo Path:** [`SkillHub/Courses/`](https://github.com/saicharan-bhuthkuri/SkillHub/tree/main/Courses)
 
-Online course completion certificates, notes, and assessments organized by **year → month**.
+Online course completion certificates, badges, and professional certificates organized by **year → month**.
 
-![Certificates](https://img.shields.io/badge/Certificates-14-2563EB?style=for-the-badge) ![Providers](https://img.shields.io/badge/Providers-2-0EA5E9?style=for-the-badge) ![Storage](https://img.shields.io/badge/Size-5.11%20MB-6366F1?style=for-the-badge) ![Updated](https://img.shields.io/badge/Updated-Dec%2028%2C%202026-16A34A?style=for-the-badge)
+![Certificates](https://img.shields.io/badge/Certificates-24-2563EB?style=for-the-badge) ![Months](https://img.shields.io/badge/Active%20Months-4-0EA5E9?style=for-the-badge) ![Storage](https://img.shields.io/badge/Size-6.62%20MB-6366F1?style=for-the-badge) ![Updated](https://img.shields.io/badge/Updated-Dec%2028%2C%202026-16A34A?style=for-the-badge)
 
 🏠 **[SkillHub Home](../README.md)** · 🚀 **[Hackathons](../Hackathons/README.md)** · 💼 **[Internships](../Internships/README.md)** · 🏅 **[Certifications](../Certifications/README.md)**
 
@@ -18,23 +18,56 @@ Online course completion certificates, notes, and assessments organized by **yea
 
 ## ⚡ At-a-Glance Snapshot
 
-| Total Certificates | HP LIFE / HP Foundation | IndiaDigital | Active Month | Total Storage | Average Score (IndiaDigital) |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| **14** | **9** (`PDF`) | **5** (`PNG`) | **December 2026** | **5.11 MB** (5,228.5 KB) | **99%** (4 × 100%, 1 × 95%) |
+| Total Certificates | Active Months | Providers | Total Storage | Formats |
+| :---: | :---: | :---: | :---: | :---: |
+| **24** | **4** (`Aug`, `Sep`, `Oct`, `Dec 2026`) | **6** (IBM, Kaggle, OpenAI, IndiaAI/Simplilearn, HP LIFE, IndiaDigital) | **6.62 MB** (6783.6 KB) | `JPG` (10) · `PDF` (9) · `PNG` (5) |
 
 ---
 
-## 📂 Provider Breakdown
+## 📅 Monthly Breakdown (2026)
 
-| Provider | Count | Volume | Share | Size (KB) | Format | Issue Date |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **HP LIFE / HP Foundation** | 9 | `████████████` | 64.3% | 1309.2 | `PDF` | 27 Dec 2026 |
-| **IndiaDigital** | 5 | `███████░░░░░` | 35.7% | 3919.4 | `PNG` | 16 Dec 2026 |
-| **TOTAL** | **14** | | **100.0%** | **5228.5** | | |
+| Month | Certificates | Volume | Share | Size (KB) | Providers |
+| :--- | :---: | :--- | :---: | :---: | :--- |
+| **August 2026** | 8 | `███████░░░░░` | 33.3% | 1260.4 | IBM / Coursera (2), IBM SkillsBuild (1), Kaggle (4), OpenAI Academy (1) |
+| **September 2026** | 1 | `█░░░░░░░░░░░` | 4.2% | 112.2 | Kaggle (1) |
+| **October 2026** | 1 | `█░░░░░░░░░░░` | 4.2% | 182.6 | IndiaAI / Simplilearn SkillUP (1) |
+| **December 2026** | 14 | `████████████` | 58.3% | 5228.5 | HP LIFE (9), IndiaDigital (5) |
+| **TOTAL** | **24** | | **100.0%** | **6783.6** | |
 
 ---
 
-## 📅 2026 — December
+## 📅 2026 — August (8 Certificates)
+
+| # | Course / Program | Provider | Issued | Verify / ID | Size (KB) | File |
+| :-: | :--- | :--- | :---: | :--- | :---: | :--- |
+| 1 | **Feature Engineering** | Kaggle | 08 Aug 2026 | — | 110 | [Kaggle - Feature Engineering - 08 Aug 2026.jpg](2026/August/Kaggle%20-%20Feature%20Engineering%20-%2008%20Aug%202026.jpg) |
+| 2 | **Intermediate Machine Learning** | Kaggle | 08 Aug 2026 | — | 108.5 | [Kaggle - Intermediate Machine Learning - 08 Aug 2026.jpg](2026/August/Kaggle%20-%20Intermediate%20Machine%20Learning%20-%2008%20Aug%202026.jpg) |
+| 3 | **Deep Learning** | Kaggle | 09 Aug 2026 | — | 108.2 | [Kaggle - Deep Learning - 09 Aug 2026.jpg](2026/August/Kaggle%20-%20Deep%20Learning%20-%2009%20Aug%202026.jpg) |
+| 4 | **ML Explainability** | Kaggle | 09 Aug 2026 | — | 110.3 | [Kaggle - ML Explainability - 09 Aug 2026.jpg](2026/August/Kaggle%20-%20ML%20Explainability%20-%2009%20Aug%202026.jpg) |
+| 5 | **Artificial Intelligence Fundamentals** | IBM SkillsBuild | 10 Aug 2026 | [Credly](https://www.credly.com/badges/4481154e-b394-4f83-b8af-67539286bd03) | 154.3 | [IBM SkillsBuild - Artificial Intelligence Fundamentals - 10 Aug 2026.jpg](2026/August/IBM%20SkillsBuild%20-%20Artificial%20Intelligence%20Fundamentals%20-%2010%20Aug%202026.jpg) |
+| 6 | **IBM Generative AI Engineering** (16 Courses) | IBM / Coursera | 11 Aug 2026 | [Coursera](https://coursera.org/verify/professional-cert/OQ0B5BFZVW788) | 280.6 | [IBM Coursera - IBM Generative AI Engineering Professional Certificate - 11 Aug 2026.jpg](2026/August/IBM%20Coursera%20-%20IBM%20Generative%20AI%20Engineering%20Professional%20Certificate%20-%2011%20Aug%202026.jpg) |
+| 7 | **AI Foundations** | OpenAI Academy | 13 Aug 2026 | [`dkid1qxy69`](https://academy.openai.com/public/certificate/dkid1qxy69) | 120.3 | [OpenAI Academy - AI Foundations - 13 Aug 2026.jpg](2026/August/OpenAI%20Academy%20-%20AI%20Foundations%20-%2013%20Aug%202026.jpg) |
+| 8 | **IBM RAG and Agentic AI** (8 Courses) | IBM / Coursera | 14 Aug 2026 | [Coursera](https://coursera.org/verify/professional-cert/0BX086GJIJC3) | 268.2 | [IBM Coursera - IBM RAG and Agentic AI Professional Certificate - 14 Aug 2026.jpg](2026/August/IBM%20Coursera%20-%20IBM%20RAG%20and%20Agentic%20AI%20Professional%20Certificate%20-%2014%20Aug%202026.jpg) |
+
+---
+
+## 📅 2026 — September (1 Certificate)
+
+| # | Course | Provider | Issued | Size (KB) | File |
+| :-: | :--- | :--- | :---: | :---: | :--- |
+| 1 | **Intro to Machine Learning** | Kaggle | 09 Sep 2026 | 112.2 | [Kaggle - Intro to Machine Learning - 09 Sep 2026.jpg](2026/September/Kaggle%20-%20Intro%20to%20Machine%20Learning%20-%2009%20Sep%202026.jpg) |
+
+---
+
+## 📅 2026 — October (1 Certificate)
+
+| # | Course | Provider | Issued | Size (KB) | File |
+| :-: | :--- | :--- | :---: | :---: | :--- |
+| 1 | **YUVA AI FOR ALL** | IndiaAI & Simplilearn SkillUP | Undated *(filed Oct 2026)* | 182.6 | [IndiaAI Simplilearn SkillUP - YUVA AI FOR ALL.jpg](2026/October/IndiaAI%20Simplilearn%20SkillUP%20-%20YUVA%20AI%20FOR%20ALL.jpg) |
+
+---
+
+## 📅 2026 — December (14 Certificates)
 
 ### HP LIFE / HP Foundation (9 Courses)
 

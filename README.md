@@ -8,7 +8,7 @@
 
 A curated, chronologically organized collection of my **internships, certifications, achievements, courses, hackathons, workshops, and projects**.
 
-![Records](https://img.shields.io/badge/Records-43-2563EB?style=for-the-badge) ![Categories](https://img.shields.io/badge/Categories-6-0EA5E9?style=for-the-badge) ![Months](https://img.shields.io/badge/Active%20Months-5-10B981?style=for-the-badge) ![Storage](https://img.shields.io/badge/Size-39.15%20MB-6366F1?style=for-the-badge) ![Status](https://img.shields.io/badge/Updated-Dec%2028%2C%202026-16A34A?style=for-the-badge)
+![Records](https://img.shields.io/badge/Records-53-2563EB?style=for-the-badge) ![Categories](https://img.shields.io/badge/Categories-6-0EA5E9?style=for-the-badge) ![Months](https://img.shields.io/badge/Active%20Months-5-10B981?style=for-the-badge) ![Storage](https://img.shields.io/badge/Size-40.67%20MB-6366F1?style=for-the-badge) ![Status](https://img.shields.io/badge/Updated-Dec%2028%2C%202026-16A34A?style=for-the-badge)
 
 🚀 **[Hackathons](Hackathons/)** · 📚 **[Courses](Courses/)** · 💼 **[Internships](Internships/)** · 🏅 **[Certifications](Certifications/)** · 🛠 **[Workshops](Workshops/)** · 💻 **[Projects](Projects/)**
 
@@ -35,13 +35,13 @@ A curated, chronologically organized collection of my **internships, certificati
 
 | Total Records | Categories | Active Categories | Active Months | Total Storage | Last Updated |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **43** | **6** | **4** (+ 2 ready) | **5** (Jul–Dec 2026) | **39.15 MB** | **Dec 28, 2026** |
+| **53** | **6** | **4** (+ 2 ready) | **5** (Jul–Dec 2026) | **40.67 MB** | **Dec 28, 2026** |
 
 > **Executive Highlights**
 > - **Hackathon Streak:** **21 verified certificates** across July–October 2026, including **2nd Place at TRINETRA Hackathon** (LPU) and **Final Round Qualifier at VJ Hackathon 2K26** (10,000+ registrations).
-> - **Learning & Certifications:** **14 online course certificates** (9 HP LIFE + 5 IndiaDigital) plus **Ahrefs AEO Certification — Top Scorer** (Dec 2026).
+> - **Learning & AI Credentials:** **24 course certificates** across August–December 2026 (IBM Generative AI Engineering 16-course, IBM RAG & Agentic AI 8-course, IBM SkillsBuild, OpenAI Academy, Kaggle × 5, IndiaAI/Simplilearn, HP LIFE × 9, IndiaDigital × 5) plus **Ahrefs AEO Certification — Top Scorer**.
 > - **Internships:** **2 active YuvaIntern Winter Internships** (Cyber Security — Weeks 1–4 reports complete + Offer Letter; SEO — Offer Letter).
-> - **100% Clean & Verified:** All **43 records** (plus 14 README index files = 57 total files) verified for **zero duplicates** and **zero broken links**.
+> - **100% Clean & Verified:** All **53 records** verified for **zero duplicates** and **zero broken links**.
 
 ---
 
@@ -51,13 +51,13 @@ A curated, chronologically organized collection of my **internships, certificati
 
 | Category | Folder | Files | Volume | Share | Size (KB) | Size Share |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: |
-| **Hackathons** | [`Hackathons`](Hackathons/README.md) | 21 | `████████████` | 48.8% | 31184.5 | 77.8% |
-| **Courses** | [`Courses`](Courses/README.md) | 14 | `████████░░░░` | 32.6% | 5228.5 | 13% |
-| **Internships** | [`Internships`](Internships/README.md) | 6 | `███░░░░░░░░░` | 14% | 1805.7 | 4.5% |
-| **Certifications & Achievements** | [`Certifications`](Certifications/README.md) | 2 | `█░░░░░░░░░░░` | 4.7% | 1871.4 | 4.7% |
+| **Courses** | [`Courses`](Courses/README.md) | 24 | `████████████` | 45.3% | 6783.6 | 16.3% |
+| **Hackathons** | [`Hackathons`](Hackathons/README.md) | 21 | `██████████░░` | 39.6% | 31184.5 | 74.9% |
+| **Internships** | [`Internships`](Internships/README.md) | 6 | `███░░░░░░░░░` | 11.3% | 1805.7 | 4.3% |
+| **Certifications & Achievements** | [`Certifications`](Certifications/README.md) | 2 | `█░░░░░░░░░░░` | 3.8% | 1871.4 | 4.5% |
 | **Workshops** | [`Workshops`](Workshops/README.md) | 0 | `░░░░░░░░░░░░` | 0% | 0 | 0% |
 | **Projects** | [`Projects`](Projects/README.md) | 0 | `░░░░░░░░░░░░` | 0% | 0 | 0% |
-| **TOTAL** | **All 6 Folders** | **43** | | **100.0%** | **40090.1** | **100.0%** |
+| **TOTAL** | **All 6 Folders** | **53** | | **100.0%** | **41645.1** | **100.0%** |
 
 ---
 
@@ -67,11 +67,11 @@ A curated, chronologically organized collection of my **internships, certificati
 
 | Month | Files | Volume | Share | Size (KB) | Breakdown |
 | :--- | :---: | :--- | :---: | :---: | :--- |
-| **July 2026** | 6 | `███░░░░░░░░░` | 14% | 10225.3 | Certifications (1), Hackathons (5) |
-| **August 2026** | 3 | `██░░░░░░░░░░` | 7% | 4300.7 | Hackathons (3) |
-| **September 2026** | 2 | `█░░░░░░░░░░░` | 4.7% | 2838.3 | Hackathons (2) |
-| **October 2026** | 11 | `██████░░░░░░` | 25.6% | 15563.6 | Hackathons (11) |
-| **December 2026** | 21 | `████████████` | 48.8% | 7162.1 | Certifications (1), Courses (14), Internships (6) |
+| **July 2026** | 6 | `███░░░░░░░░░` | 11.3% | 10225.3 | Certifications (1), Hackathons (5) |
+| **August 2026** | 11 | `██████░░░░░░` | 20.8% | 5561.1 | Courses (8), Hackathons (3) |
+| **September 2026** | 3 | `██░░░░░░░░░░` | 5.7% | 2950.5 | Courses (1), Hackathons (2) |
+| **October 2026** | 12 | `███████░░░░░` | 22.6% | 15746.2 | Courses (1), Hackathons (11) |
+| **December 2026** | 21 | `████████████` | 39.6% | 7162.1 | Certifications (1), Courses (14), Internships (6) |
 
 ---
 
@@ -83,6 +83,8 @@ A curated, chronologically organized collection of my **internships, certificati
 | :--- | :--- | :---: | :--- | :--- |
 | **TRINETRA — 20 Hours Hackathon** | Hackathons | 8–9 Jul 2026 | VentureSpace, LPU | 🥈 **2nd Place** (ID: `58317204`) |
 | **VSLive! Microsoft AI Hackathon 2026** | Hackathons | 28–29 Jul 2026 | Microsoft HQ, Redmond, WA | Participant |
+| **IBM Generative AI Engineering** (16 Courses) | Courses | 11 Aug 2026 | IBM / Coursera | Professional Certificate |
+| **IBM RAG and Agentic AI** (8 Courses) | Courses | 14 Aug 2026 | IBM / Coursera | Professional Certificate |
 | **VJ Hackathon 2K26 (6th Edition)** | Hackathons | 14–15 Oct 2026 | VNRVJIET, Hyderabad | **Final Round Qualifier** (10,000+ registrations) |
 | **Ahrefs AEO Certification** | Certifications | 27 Dec 2026 | Ahrefs | **Top Scorer** (Valid till 27 Dec 2027) |
 | **Cyber Security Winter Internship** | Internships | Dec 2026 – Jan 2027 | YuvaIntern | Weeks 1–4 Reports + Offer Letter |
@@ -96,10 +98,11 @@ A curated, chronologically organized collection of my **internships, certificati
 
 | Format | Count | Share (%) | Total Size (KB) |
 | :--- | :---: | :---: | :---: |
-| `PNG` | 24 | 55.8% | 33465.7 |
-| `PDF` | 15 | 34.9% | 5206.2 |
-| `DOCX` | 4 | 9.3% | 1418.2 |
-| **TOTAL** | **43** | **100.0%** | **40090.1** |
+| `PNG` | 24 | 45.3% | 33465.7 |
+| `PDF` | 15 | 28.3% | 5206.2 |
+| `JPG` | 10 | 18.9% | 1555.1 |
+| `DOCX` | 4 | 7.5% | 1418.2 |
+| **TOTAL** | **53** | **100.0%** | **41645.1** |
 
 ---
 
@@ -120,6 +123,9 @@ SkillHub/
 ├── Courses/
 │   ├── README.md
 │   └── 2026/
+│       ├── August/               # 8 certificates (IBM, Kaggle, OpenAI Academy)
+│       ├── September/            # 1 certificate (Kaggle Intro to ML)
+│       ├── October/              # 1 certificate (IndiaAI / Simplilearn)
 │       └── December/             # 14 certificates (9 HP LIFE + 5 IndiaDigital)
 ├── Internships/
 │   ├── README.md
@@ -141,6 +147,38 @@ SkillHub/
 <a id="complete-file-catalog"></a>
 
 ## 🧾 Complete File Catalog by Category
+
+<details>
+<summary><strong>Courses</strong> — 24 files (6783.6 KB) · <code>Courses/</code></summary>
+
+| # | Folder | File Name | Type | Size (KB) |
+| :-: | :--- | :--- | :---: | :---: |
+| 1 | `Courses/2026/August` | [IBM Coursera - IBM Generative AI Engineering Professional Certificate - 11 Aug 2026.jpg](Courses/2026/August/IBM%20Coursera%20-%20IBM%20Generative%20AI%20Engineering%20Professional%20Certificate%20-%2011%20Aug%202026.jpg) | `JPG` | 280.6 |
+| 2 | `Courses/2026/August` | [IBM Coursera - IBM RAG and Agentic AI Professional Certificate - 14 Aug 2026.jpg](Courses/2026/August/IBM%20Coursera%20-%20IBM%20RAG%20and%20Agentic%20AI%20Professional%20Certificate%20-%2014%20Aug%202026.jpg) | `JPG` | 268.2 |
+| 3 | `Courses/2026/August` | [IBM SkillsBuild - Artificial Intelligence Fundamentals - 10 Aug 2026.jpg](Courses/2026/August/IBM%20SkillsBuild%20-%20Artificial%20Intelligence%20Fundamentals%20-%2010%20Aug%202026.jpg) | `JPG` | 154.3 |
+| 4 | `Courses/2026/August` | [Kaggle - Deep Learning - 09 Aug 2026.jpg](Courses/2026/August/Kaggle%20-%20Deep%20Learning%20-%2009%20Aug%202026.jpg) | `JPG` | 108.2 |
+| 5 | `Courses/2026/August` | [Kaggle - Feature Engineering - 08 Aug 2026.jpg](Courses/2026/August/Kaggle%20-%20Feature%20Engineering%20-%2008%20Aug%202026.jpg) | `JPG` | 110 |
+| 6 | `Courses/2026/August` | [Kaggle - Intermediate Machine Learning - 08 Aug 2026.jpg](Courses/2026/August/Kaggle%20-%20Intermediate%20Machine%20Learning%20-%2008%20Aug%202026.jpg) | `JPG` | 108.5 |
+| 7 | `Courses/2026/August` | [Kaggle - ML Explainability - 09 Aug 2026.jpg](Courses/2026/August/Kaggle%20-%20ML%20Explainability%20-%2009%20Aug%202026.jpg) | `JPG` | 110.3 |
+| 8 | `Courses/2026/August` | [OpenAI Academy - AI Foundations - 13 Aug 2026.jpg](Courses/2026/August/OpenAI%20Academy%20-%20AI%20Foundations%20-%2013%20Aug%202026.jpg) | `JPG` | 120.3 |
+| 9 | `Courses/2026/December` | [AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png](Courses/2026/December/AI%20Shiksha%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 782.3 |
+| 10 | `Courses/2026/December` | [Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png](Courses/2026/December/Bazaar%20Shuruaat%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 784.6 |
+| 11 | `Courses/2026/December` | [Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png](Courses/2026/December/Bhagavad%20Gita%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 783.4 |
+| 12 | `Courses/2026/December` | [Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png](Courses/2026/December/Digital%20Suraksha%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 789.9 |
+| 13 | `Courses/2026/December` | [HP LIFE - Agile Project Management Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Agile%20Project%20Management%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 146.6 |
+| 14 | `Courses/2026/December` | [HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20AI%20for%20Business%20Professionals%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.1 |
+| 15 | `Courses/2026/December` | [HP LIFE - Business Email Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Business%20Email%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 139.1 |
+| 16 | `Courses/2026/December` | [HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Critical%20Thinking%20in%20the%20AI%20Era%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 145.8 |
+| 17 | `Courses/2026/December` | [HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Customer%20Experience%20%28CX%29%20for%20Business%20Success%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 149.7 |
+| 18 | `Courses/2026/December` | [HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Data%20Storytelling%20Basics%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 146.9 |
+| 19 | `Courses/2026/December` | [HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Introduction%20to%20Cybersecurity%20Awareness%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.8 |
+| 20 | `Courses/2026/December` | [HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Professional%20Networking%20for%20Career%20Growth%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 147.8 |
+| 21 | `Courses/2026/December` | [HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Strategic%20Planning%20in%20the%20AI%20Age%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.4 |
+| 22 | `Courses/2026/December` | [Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png](Courses/2026/December/Paisa%20Samajh%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 779.2 |
+| 23 | `Courses/2026/October` | [IndiaAI Simplilearn SkillUP - YUVA AI FOR ALL.jpg](Courses/2026/October/IndiaAI%20Simplilearn%20SkillUP%20-%20YUVA%20AI%20FOR%20ALL.jpg) | `JPG` | 182.6 |
+| 24 | `Courses/2026/September` | [Kaggle - Intro to Machine Learning - 09 Sep 2026.jpg](Courses/2026/September/Kaggle%20-%20Intro%20to%20Machine%20Learning%20-%2009%20Sep%202026.jpg) | `JPG` | 112.2 |
+
+</details>
 
 <details>
 <summary><strong>Hackathons</strong> — 21 files (31184.5 KB) · <code>Hackathons/</code></summary>
@@ -168,28 +206,6 @@ SkillHub/
 | 19 | `Hackathons/2026/October` | [WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf](Hackathons/2026/October/WCC%20Forge%2048%20Round%202%20-%20We%20Code%20Code%20-%20BY%20SAICHARAN.pdf) | `PDF` | 466.4 |
 | 20 | `Hackathons/2026/September` | [HackIndia Spark 10 – September 27–28, 2026.png](Hackathons/2026/September/HackIndia%20Spark%2010%20%E2%80%93%20September%2027%E2%80%9328%2C%202026.png) | `PNG` | 1516.5 |
 | 21 | `Hackathons/2026/September` | [HackIndia Spark 10 (12_13 sep&2026).png](Hackathons/2026/September/HackIndia%20Spark%2010%20%2812_13%20sep%262026%29.png) | `PNG` | 1321.9 |
-
-</details>
-
-<details>
-<summary><strong>Courses</strong> — 14 files (5228.5 KB) · <code>Courses/</code></summary>
-
-| # | Folder | File Name | Type | Size (KB) |
-| :-: | :--- | :--- | :---: | :---: |
-| 1 | `Courses/2026/December` | [AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png](Courses/2026/December/AI%20Shiksha%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 782.3 |
-| 2 | `Courses/2026/December` | [Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png](Courses/2026/December/Bazaar%20Shuruaat%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 784.6 |
-| 3 | `Courses/2026/December` | [Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png](Courses/2026/December/Bhagavad%20Gita%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 783.4 |
-| 4 | `Courses/2026/December` | [Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png](Courses/2026/December/Digital%20Suraksha%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 789.9 |
-| 5 | `Courses/2026/December` | [HP LIFE - Agile Project Management Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Agile%20Project%20Management%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 146.6 |
-| 6 | `Courses/2026/December` | [HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20AI%20for%20Business%20Professionals%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.1 |
-| 7 | `Courses/2026/December` | [HP LIFE - Business Email Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Business%20Email%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 139.1 |
-| 8 | `Courses/2026/December` | [HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Critical%20Thinking%20in%20the%20AI%20Era%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 145.8 |
-| 9 | `Courses/2026/December` | [HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Customer%20Experience%20%28CX%29%20for%20Business%20Success%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 149.7 |
-| 10 | `Courses/2026/December` | [HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Data%20Storytelling%20Basics%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 146.9 |
-| 11 | `Courses/2026/December` | [HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Introduction%20to%20Cybersecurity%20Awareness%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.8 |
-| 12 | `Courses/2026/December` | [HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Professional%20Networking%20for%20Career%20Growth%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 147.8 |
-| 13 | `Courses/2026/December` | [HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf](Courses/2026/December/HP%20LIFE%20-%20Strategic%20Planning%20in%20the%20AI%20Age%20Certificate%20BY%20CHRAN.pdf) | `PDF` | 144.4 |
-| 14 | `Courses/2026/December` | [Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png](Courses/2026/December/Paisa%20Samajh%20Course%20Certificate%20-%20Sai%20Charan%20Bhuthkuri.png) | `PNG` | 779.2 |
 
 </details>
 
@@ -224,10 +240,8 @@ SkillHub/
 ## 🛠 Changelog & Maintenance Notes
 
 ### December 28, 2026
-- Renamed repository from `YuvaIntern` to **`SkillHub`** and updated repository description.
-- Reorganized all files chronologically by **category → year → month** (full month names).
-- Visually analyzed all **36 certificates** to verify exact issue dates, scores, certificate IDs, and teams.
-- Merged `Achievements/` into `Certifications/` as **Certifications & Achievements**.
-- Removed **6 empty legacy folders** and **10 exact duplicate files** (SHA-256 verified).
-- Added **WCC Forge 48 — Round 2** to `Hackathons/2026/October/` and **2 YuvaIntern Offer Letters** to `Internships/2026/December/`.
-- Rebuilt root `README.md` with live metrics, ASCII volume bars, collapsible file catalog, and verified links.
+- Added **10 new course certificates** sorted by printed issue date:
+  - `Courses/2026/August/` (8): IBM Generative AI Engineering (16 courses), IBM RAG and Agentic AI (8 courses), IBM SkillsBuild AI Fundamentals, OpenAI Academy AI Foundations, Kaggle × 4 (Feature Engineering, Intermediate ML, Deep Learning, ML Explainability).
+  - `Courses/2026/September/` (1): Kaggle Intro to Machine Learning.
+  - `Courses/2026/October/` (1): IndiaAI & Simplilearn SkillUP — YUVA AI FOR ALL (undated).
+- Renamed repository from `YuvaIntern` to **`SkillHub`**, organized everything by **category → year → month**, merged `Achievements/` into `Certifications/`, removed 6 empty legacy folders & 10 exact duplicates, and added clickable `Repo Path` links to all 13 READMEs.
