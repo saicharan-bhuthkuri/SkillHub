@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillHub — Portfolio &amp; Achievement Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+html,body{margin:0;padding:0!important;background:transparent;height:100%}
+#app{
+  color-scheme:light dark;
+  --ui-background:light-dark(#f6f7fb,#0a0b0f);
+  --ui-foreground:light-dark(#11131a,#f4f5f8);
+  --ui-muted:light-dark(#eef0f6,#1d1f28);
+  --ui-muted-foreground:light-dark(#5e6373,#9499ab);
+  --ui-border:light-dark(#e2e5ef,#232633);
+  --rn-surface-elevated:light-dark(#ffffff,#13151d);
+  --rn-surface-sunken:light-dark(#f1f3f9,#090a0e);
+  --rn-accent:light-dark(#2563eb,#60a5fa);
+  --rn-gray:light-dark(#71717a,#a1a1aa);
+  --rn-red:light-dark(#dc2626,#f87171);
+  --rn-green:light-dark(#16a34a,#4ade80);
+  --rn-blue:light-dark(#2563eb,#60a5fa);
+  --rn-yellow:light-dark(#ca8a04,#facc15);
+  --rn-orange:light-dark(#ea580c,#fb923c);
+  --rn-teal:light-dark(#0d9488,#2dd4bf);
+  --rn-cyan:light-dark(#0284c7,#38bdf8);
+  --rn-purple:light-dark(#7c3aed,#a78bfa);
+  --rn-pink:light-dark(#db2777,#f472b6);
+  --rn-indigo:light-dark(#4f46e5,#818cf8);
+  --cell:color-mix(in srgb,var(--ui-foreground) 4.5%,transparent);
+  --cell-2:color-mix(in srgb,var(--ui-foreground) 8.5%,transparent);
+  --glass:color-mix(in srgb,var(--rn-surface-elevated) 78%,transparent);
+  --edge:color-mix(in srgb,var(--ui-foreground) 8.5%,transparent);
+  --edge-hi:color-mix(in srgb,var(--ui-foreground) 19%,transparent);
+  --sheen:light-dark(inset 0 1px 0 rgba(255,255,255,.9),inset 0 1px 0 rgba(255,255,255,.065));
+  --card-sh:light-dark(0 1px 2px rgba(15,23,42,.04),0 4px 16px -8px rgba(0,0,0,.5));
+  --card-sh-hi:light-dark(0 14px 32px -14px rgba(15,23,42,.18),0 16px 36px -14px rgba(0,0,0,.7));
+  position:relative;height:100vh;min-height:560px;overflow:hidden;
+  display:flex;flex-direction:column;
+  color:var(--ui-foreground);
+  background:
+    radial-gradient(85% 48% at 0% 0%,color-mix(in srgb,var(--rn-purple) 18%,transparent),transparent 65%),
+    radial-gradient(75% 45% at 100% 4%,color-mix(in srgb,var(--rn-accent) 18%,transparent),transparent 65%),
+    radial-gradient(55% 40% at 50% 100%,color-mix(in srgb,var(--rn-teal) 9%,transparent),transparent 70%),
+    var(--ui-background);
+  font:13px/1.45 'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+#app.light{color-scheme:light}
+#app.dark{color-scheme:dark}
+#app *{box-sizing:border-box}
+#app a{color:var(--rn-accent);text-decoration:none}
+#app a:hover{text-decoration:underline}
+#app button,#app input,#app select{
+  font:inherit;color:inherit;background:var(--glass);
+  border:1px solid var(--edge);border-radius:13px;
+  padding:8px 13px;margin:0;
+  transition:transform .14s,background .18s,border-color .18s,box-shadow .18s;
+}
+#app button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#app button:hover,#app select:hover{border-color:var(--edge-hi);background:color-mix(in srgb,var(--rn-surface-elevated) 92%,transparent)}
+#app button:active{transform:scale(.95)}
+#app input:focus,#app select:focus{outline:none;border-color:var(--rn-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--rn-accent) 18%,transparent)}
+#app button.on{background:var(--ui-foreground);color:var(--ui-background);border-color:transparent;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--ui-foreground) 35%,transparent)}
+#app button.sm{padding:5px 10px;border-radius:10px;font-size:11.5px;font-weight:600}
+#app .hide{display:none!important}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.mut{color:var(--ui-muted-foreground);font-size:11.5px}
+.b{font-weight:700}
+
+/* Header */
+#app header{
+  display:flex;align-items:center;gap:8px;min-width:0;
+  padding:16px 22px 10px;width:100%;max-width:1280px;margin:0 auto;flex-shrink:0;
+}
+.title-wrap{flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+.header-actions{display:flex;align-items:center;gap:8px;flex:none}
+.title-ico{
+  width:42px;height:42px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--rn-accent) 22%,transparent),color-mix(in srgb,var(--rn-purple) 18%,transparent));
+  border:1px solid color-mix(in srgb,var(--rn-accent) 28%,var(--edge));
+  color:var(--rn-accent);box-shadow:var(--sheen);
+}
+.title-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#title{min-width:0;font-size:21px;font-weight:800;letter-spacing:-.7px;line-height:1.1}
+#title .mut{display:block;font-size:11.5px;font-weight:400;letter-spacing:0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{height:38px;padding:0 12px!important;border-radius:13px!important;font-size:12px!important;font-weight:600!important;box-shadow:var(--sheen)}
+.hbtn.ico{width:38px;padding:0!important}
+.net-pill{
+  height:32px;padding:0 11px!important;border-radius:99px!important;font-size:11.5px!important;font-weight:700!important;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--edge);background:var(--glass);
+}
+.net-dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--rn-green);transition:background .2s}
+.net-pill.offline .net-dot{background:var(--rn-orange)}
+.net-pill.syncing .net-dot{background:var(--rn-blue);animation:pdfspin .8s linear infinite}
+
+/* Main Scrollable Area */
+main{flex:1;min-height:0;display:flex;justify-content:center;padding:0 14px}
+.pane{
+  isolation:isolate;width:100%;max-width:1280px;overflow-y:auto;overscroll-behavior:contain;
+  padding:4px 4px 110px;scrollbar-width:thin;scrollbar-color:var(--edge-hi) transparent;
+  animation:up .28s cubic-bezier(.2,.8,.2,1);
+}
+.pane::-webkit-scrollbar{width:6px}
+.pane::-webkit-scrollbar-thumb{background:var(--edge-hi);border-radius:99px}
+
+/* Glass Cards */
+.card{
+  background:var(--glass);border:1px solid var(--edge);border-radius:22px;
+  padding:16px 18px;margin-bottom:13px;min-width:0;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:var(--sheen),var(--card-sh);
+}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card-head b{font-size:15px;font-weight:800;letter-spacing:-.3px;display:block}
+
+/* Orb Rings */
+.orb{border-radius:50%;-webkit-mask:radial-gradient(farthest-side,#0000 71%,#000 72%);mask:radial-gradient(farthest-side,#0000 71%,#000 72%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ringbox{position:relative;width:170px;height:170px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ringbox .orb{position:absolute;inset:0;animation:spin .85s cubic-bezier(.2,.8,.2,1)}
+.ringbox::after{content:"";position:absolute;inset:18px;border-radius:50%;border:1px solid var(--edge);pointer-events:none}
+.big{font:700 34px/1 'JetBrains Mono',monospace;letter-spacing:-1.5px}
+
+/* Pills & Strips */
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;margin:0;
+  border-radius:99px;background:var(--cell);font-size:11.5px;font-weight:600;
+  border:1px solid var(--edge);line-height:1.25;white-space:nowrap;
+  transition:background .15s,border-color .15s;
+}
+.pill i{width:7px;height:7px;border-radius:50%;flex:none}
+.pill.click{cursor:pointer}
+.pill.click:hover{background:var(--cell-2);border-color:var(--edge-hi)}
+.pill.active{background:var(--ui-foreground);color:var(--ui-background);border-color:transparent}
+.pill.active i{background:currentColor!important}
+.pill-wrap{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.strip{display:flex;height:7px;border-radius:99px;background:var(--cell);overflow:hidden;gap:2px}
+.strip i{display:block;height:100%;border-radius:99px;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.strip.thin{height:5px}
+
+/* Overview */
+.hero{
+  display:flex;gap:22px;align-items:center;flex-wrap:wrap;
+  background:
+    radial-gradient(60% 120% at 10% 0%,color-mix(in srgb,var(--rn-purple) 14%,transparent),transparent 65%),
+    radial-gradient(50% 120% at 90% 100%,color-mix(in srgb,var(--rn-accent) 12%,transparent),transparent 65%),
+    var(--glass);
+}
+.hero-info{flex:1;min-width:240px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-bottom:13px}
+.kpis .card{margin:0;padding:15px 16px;position:relative;overflow:hidden}
+.kpis .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--kc,var(--rn-accent));opacity:.75}
+.kpis .kv{display:block;font:700 24px/1.15 'JetBrains Mono',monospace;letter-spacing:-1px;margin:5px 0 3px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:13px}
+.goal{font-size:12px;margin-top:10px}
+.goal-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.goal-top>span:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Cat Grid Cards */
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:13px}
+@media(max-width:960px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cgrid{grid-template-columns:1fr}}
+.ccard{
+  margin:0;cursor:pointer;display:flex;flex-direction:column;gap:8px;
+  padding:16px;border-radius:20px;position:relative;overflow:hidden;
+  transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s,box-shadow .18s;
+}
+.ccard.empty{opacity:.72}
+.ccard::before{content:"";position:absolute;top:0;left:0;right:0;height:2.5px;background:var(--cc,var(--rn-accent));opacity:.8}
+.ccard:hover{transform:translateY(-3px);opacity:1;border-color:var(--edge-hi);box-shadow:var(--sheen),var(--card-sh-hi)}
+.ccard .cv{font:700 26px/1 'JetBrains Mono',monospace;letter-spacing:-1px}
+
+/* Filters */
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:13px;background:var(--cell);border:1px solid var(--edge)}
+#app .seg button{border:0;background:transparent;padding:5px 11px;border-radius:10px;font-size:12px;font-weight:600}
+#app .seg button.on{background:var(--ui-foreground);color:var(--ui-background);box-shadow:none}
+.filters{display:grid;grid-template-columns:1.6fr repeat(4,minmax(115px,1fr)) auto;gap:8px;align-items:center}
+#app .filters input,#app .filters select{width:100%;min-width:0;border-radius:12px;padding:8px 12px;font-size:12.5px}
+#app select option{background:var(--rn-surface-elevated);color:var(--ui-foreground)}
+.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Charts */
+.box{position:relative;height:260px;margin-top:6px}
+.box.tall{height:280px}
+.box.fit{height:auto;min-height:0}
+.svg-fallback{width:100%;overflow:auto}
+.fb-row{cursor:pointer;padding:6px 8px;border-radius:10px;transition:background .15s}
+.fb-row:hover{background:var(--cell)}
+.fb-donut{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:12px 6px}
+.fb-legend{display:flex;flex-direction:column;gap:8px;min-width:170px}
+.fb-leg-item{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;cursor:pointer;padding:4px 8px;border-radius:8px;transition:background .14s}
+.fb-leg-item:hover{background:var(--cell)}
+.fb-leg-left{display:flex;align-items:center;gap:8px;font-weight:600}
+.fb-leg-left i{width:9px;height:9px;border-radius:50%;flex:none}
+.fb-stack-leg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+
+/* Tables */
+.twrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{
+  text-align:left;padding:10px 11px;font-size:10.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--ui-muted-foreground);
+  border-bottom:1px solid var(--edge);white-space:nowrap;user-select:none;
+}
+th.sort{cursor:pointer}
+th.sort:hover{color:var(--ui-foreground)}
+th.sort::after{content:" ↕";opacity:.35;font-size:9px}
+th.asc::after{content:" ↑";opacity:1;color:var(--rn-accent)}
+th.desc::after{content:" ↓";opacity:1;color:var(--rn-accent)}
+td{padding:10px 11px;border-bottom:1px solid var(--edge);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--cell)}
+tfoot td{font-weight:700;border-top:2px solid var(--edge-hi);background:var(--cell)}
+.r{text-align:right!important}
+.c{text-align:center!important}
+.doc-t{font-weight:600;display:block;line-height:1.35}
+.doc-s{font-size:11px;color:var(--ui-muted-foreground);display:block;margin-top:2px;word-break:break-word}
+
+/* Format Badges */
+.tbadge{display:inline-block;padding:2px 7px;border-radius:7px;min-width:44px;text-align:center;font:700 10px 'JetBrains Mono',monospace;background:var(--cell-2)}
+.t-PDF{color:var(--rn-red);background:color-mix(in srgb,var(--rn-red) 14%,transparent)}
+.t-PNG,.t-WEBP,.t-GIF,.t-SVG,.t-BMP,.t-AVIF,.t-ICO{color:var(--rn-blue);background:color-mix(in srgb,var(--rn-blue) 14%,transparent)}
+.t-JPG,.t-JPEG,.t-TIF,.t-TIFF{color:var(--rn-green);background:color-mix(in srgb,var(--rn-green) 14%,transparent)}
+.t-DOCX,.t-DOC,.t-ODT,.t-RTF{color:var(--rn-indigo);background:color-mix(in srgb,var(--rn-indigo) 14%,transparent)}
+.t-XLSX,.t-XLS,.t-CSV,.t-TSV,.t-ODS{color:var(--rn-green);background:color-mix(in srgb,var(--rn-green) 15%,transparent)}
+.t-PPTX,.t-PPT,.t-ODP{color:var(--rn-orange);background:color-mix(in srgb,var(--rn-orange) 15%,transparent)}
+.t-MP4,.t-WEBM,.t-MOV,.t-OGV,.t-M4V,.t-MKV{color:var(--rn-orange);background:color-mix(in srgb,var(--rn-orange) 15%,transparent)}
+.t-MP3,.t-WAV,.t-OGG,.t-M4A,.t-AAC,.t-FLAC,.t-OPUS{color:var(--rn-pink);background:color-mix(in srgb,var(--rn-pink) 14%,transparent)}
+.t-MD,.t-TXT,.t-JSON,.t-XML,.t-YAML,.t-YML,.t-HTML,.t-HTM,.t-CSS,.t-JS,.t-TS,.t-PY,.t-SQL,.t-LOG{color:var(--rn-teal);background:color-mix(in srgb,var(--rn-teal) 14%,transparent)}
+
+/* Accordion */
+.acc{border:1px solid var(--edge);border-radius:20px;background:var(--glass);margin-bottom:10px;overflow:hidden;backdrop-filter:blur(14px);box-shadow:var(--sheen)}
+#app .acc-h{width:100%;border:0;background:transparent;border-radius:0;padding:13px 16px;justify-content:space-between;text-align:left}
+#app .acc-h:hover{background:var(--cell)}
+.acc-b{display:none;border-top:1px solid var(--edge);padding:0 4px 4px}
+.acc.open .acc-b{display:block}
+.acc .chev{transition:transform .16s;display:inline-block;font-size:11px;color:var(--ui-muted-foreground)}
+.acc.open .chev{transform:rotate(90deg)}
+
+/* Heatmap */
+.hm{table-layout:fixed;width:100%;min-width:600px}
+.hm th,.hm td{padding:6px 4px;text-align:center}
+.hm th.hmn,.hm td.hmn{width:22%;text-align:left;padding:6px 10px 6px 14px;font-weight:700}
+.hmb{display:inline-grid;place-items:center;width:100%;height:30px;border-radius:8px;border:0;font:700 11.5px 'JetBrains Mono',monospace;padding:0!important}
+.hmb.z{background:var(--cell)!important;color:var(--ui-muted-foreground);opacity:.38;font-weight:400;pointer-events:none}
+
+/* Floating / Side Dock */
+#dock{z-index:5;position:absolute;bottom:12px;left:12px;right:12px;margin:auto;max-width:420px;display:flex;gap:8px;align-items:center}
+#tabs{
+  flex:1;display:flex;padding:6px;border-radius:24px;
+  background:var(--glass);border:1px solid var(--edge);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:var(--sheen),0 14px 40px -12px #0007;
+}
+#app #tabs button{flex:1;border:0;background:none;padding:9px 0;border-radius:18px;font-size:13px;font-weight:600;box-shadow:none}
+#app #tabs button.on{background:var(--ui-foreground);color:var(--ui-background)}
+#tabs svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app #fab{
+  width:52px;height:52px;flex:none;border:0;border-radius:20px;padding:0;color:#fff;font-size:19px;font-weight:700;
+  background:linear-gradient(135deg,var(--rn-accent),var(--rn-purple));box-shadow:0 12px 30px -8px var(--rn-accent);
+}
+
+/* Preview Drawer */
+#shade{position:absolute;inset:0;background:#0007;backdrop-filter:blur(5px);z-index:10}
+#sheet{
+  position:absolute;left:0;right:0;bottom:0;margin:auto;max-width:680px;max-height:88%;
+  overflow-y:auto;background:var(--rn-surface-elevated);border:1px solid var(--edge);
+  border-radius:28px 28px 0 0;padding:22px;transform:translateY(106%);will-change:transform;
+  transition:transform .36s cubic-bezier(.2,1.08,.3,1);z-index:11;box-shadow:0 -20px 60px -18px #0009;
+}
+#sheet.open{transform:none}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sheet-media{display:flex;justify-content:center;align-items:center;background:var(--rn-surface-sunken);border-radius:18px;padding:10px;border:1px solid var(--edge);min-height:240px}
+.sheet-media img{max-width:100%;max-height:60vh;border-radius:12px;display:block}
+.sheet-media iframe,.sheet-media object{width:100%;height:60vh;border:0;border-radius:12px;background:#fff;display:block}
+.sheet-media.pdf-mode{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px;max-height:68vh;overflow:hidden}
+.pdf-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
+  padding:6px 8px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);flex:none;
+}
+.pdf-bar .grp{display:flex;align-items:center;gap:4px}
+#app .pdf-bar button{padding:4px 9px;border-radius:8px;font-size:11.5px;font-weight:700;min-width:28px}
+#app .pdf-bar button.on{background:var(--ui-foreground);color:var(--ui-background);border-color:transparent}
+#app .pdf-bar button:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.pdf-stage{
+  flex:1;min-height:260px;max-height:calc(68vh - 56px);overflow:auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:8px;border-radius:12px;background:light-dark(#e9ecf3,#0d0f15);
+}
+.pdf-stage canvas{max-width:none;height:auto;border-radius:6px;box-shadow:0 6px 24px -8px rgba(0,0,0,.35);background:#fff;display:block}
+.pdf-stage object,.pdf-stage iframe{width:100%;height:56vh;min-height:320px;border:0;border-radius:10px;background:#fff}
+.pdf-status{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:42px 18px;text-align:center;color:var(--ui-muted-foreground);width:100%}
+.pdf-spin{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--edge-hi);border-top-color:var(--rn-accent);animation:pdfspin .75s linear infinite}
+.pdf-note{font-size:11px;color:var(--ui-muted-foreground);text-align:center;padding:4px 8px}
+@keyframes pdfspin{to{transform:rotate(360deg)}}
+
+/* Universal File Viewer */
+.sheet-media.viewer-mode{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px;max-height:68vh;overflow:hidden}
+.viewer-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
+  padding:6px 8px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);flex:none;
+}
+.viewer-bar .grp{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+#app .viewer-bar button{padding:4px 9px;border-radius:8px;font-size:11.5px;font-weight:700}
+#app .viewer-bar button.on{background:var(--ui-foreground);color:var(--ui-background);border-color:transparent}
+.viewer-stage{
+  flex:1;min-height:260px;max-height:calc(68vh - 56px);overflow:auto;
+  border-radius:12px;background:var(--rn-surface-elevated);border:1px solid var(--edge);
+}
+.docx-body{padding:22px 26px;line-height:1.6;font-size:13.5px;color:var(--ui-foreground);max-width:780px;margin:0 auto}
+.docx-body h1,.docx-body h2,.docx-body h3{margin:1.1em 0 .45em;line-height:1.25}
+.docx-body p{margin:0 0 .75em}
+.docx-body img{max-width:100%;height:auto;border-radius:8px;margin:8px 0}
+.docx-body table{border-collapse:collapse;width:100%;margin:12px 0;font-size:12.5px}
+.docx-body th,.docx-body td{border:1px solid var(--edge-hi);padding:6px 10px;text-align:left}
+.docx-body th{background:var(--cell);font-weight:700}
+.docx-body ul,.docx-body ol{padding-left:22px;margin:0 0 .8em}
+.docx-body pre,.docx-body code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--cell);border-radius:4px;padding:1px 5px}
+.docx-body pre{padding:10px 12px;overflow-x:auto}
+.xlsx-wrap{width:100%;overflow:auto}
+.xlsx-wrap table{border-collapse:collapse;width:max-content;min-width:100%;font-size:12px;font-family:'JetBrains Mono',ui-monospace,monospace}
+.xlsx-wrap th,.xlsx-wrap td{border:1px solid var(--edge);padding:5px 10px;white-space:nowrap;max-width:340px;overflow:hidden;text-overflow:ellipsis}
+.xlsx-wrap thead th,.xlsx-wrap tr:first-child td{background:var(--cell-2);font-weight:700;position:sticky;top:0;z-index:1}
+.xlsx-wrap .rn-col{background:var(--cell)!important;color:var(--ui-muted-foreground);text-align:center;min-width:36px;user-select:none}
+.code-view{margin:0;padding:14px 16px;font:12px/1.55 'JetBrains Mono',ui-monospace,monospace;white-space:pre;overflow:auto;color:var(--ui-foreground)}
+.code-view.wrap{white-space:pre-wrap;word-break:break-word}
+.sheet-media video{max-width:100%;max-height:60vh;width:100%;border-radius:12px;background:#000;display:block}
+.audio-card{display:flex;flex-direction:column;align-items:center;gap:14px;padding:34px 20px;width:100%;text-align:center}
+.audio-card audio{width:100%;max-width:460px}
+.fallback-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:36px 22px;text-align:center;width:100%}
+.fallback-ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font:800 13px 'JetBrains Mono',monospace;background:var(--cell-2);border:1px solid var(--edge-hi)}
+.md-body{padding:20px 24px;line-height:1.65;font-size:13.5px}
+.md-body h1,.md-body h2,.md-body h3,.md-body h4{margin:1em 0 .4em;line-height:1.25}
+.md-body p{margin:0 0 .75em}
+.md-body pre{padding:12px;border-radius:10px;background:var(--cell);overflow:auto;font:12px/1.5 'JetBrains Mono',monospace}
+.md-body code{font:12px 'JetBrains Mono',monospace;background:var(--cell);padding:1px 5px;border-radius:4px}
+.md-body pre code{background:none;padding:0}
+.md-body blockquote{margin:0 0 .8em;padding:6px 14px;border-left:3px solid var(--rn-accent);background:var(--cell);border-radius:0 8px 8px 0}
+.md-body ul{padding-left:22px;margin:0 0 .8em}
+
+/* Toast */
+#toast{
+  position:absolute;left:16px;right:16px;bottom:84px;max-width:380px;margin:auto;
+  display:flex;gap:10px;align-items:center;justify-content:center;
+  padding:10px 16px;border-radius:18px;background:var(--ui-foreground);color:var(--ui-background);
+  font-weight:600;font-size:12.5px;box-shadow:0 14px 40px -12px #0008;
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:.26s;z-index:12;pointer-events:none;
+}
+#toast.show{opacity:1;visibility:visible;transform:none}
+
+.brand-dock{display:none}
+.brand-sq{
+  width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;
+  font:800 12px 'JetBrains Mono',monospace;color:#fff;
+  background:linear-gradient(135deg,var(--rn-accent),var(--rn-purple));box-shadow:0 6px 18px -6px var(--rn-accent);
+}
+@media(max-width:1060px){.filters{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:600px){
+  .filters{grid-template-columns:1fr}
+  .hbtn .hlbl{display:none}
+  .ringbox{width:146px;height:146px}
+  .ringbox .big{font-size:28px}
+}
+@media(min-width:600px){
+  #app{display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #app header{grid-column:2;grid-row:1;padding:18px 26px 10px}
+  main{grid-column:2;grid-row:2;padding:0 26px}
+  #dock{
+    position:static;grid-column:1;grid-row:1/3;flex-direction:column;margin:0;padding:14px 10px;
+    max-width:none;height:100%;border-right:1px solid var(--edge);background:var(--glass);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  }
+  #tabs{flex:none;flex-direction:column;gap:6px;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;width:100%}
+  #app #tabs button{flex:none;padding:12px 0;border-radius:15px}
+  #app #fab{width:100%;height:48px;margin-top:auto}
+  .pane{padding-bottom:32px}
+  #toast{bottom:22px;left:96px}
+  #sheet{top:0;left:auto;margin:0;width:min(620px,92vw);max-width:none;max-height:none;height:100%;border-radius:28px 0 0 28px;transform:translateX(106%);display:flex;flex-direction:column}
+  #sheet.is-pdf,#sheet.is-wide{width:min(860px,94vw)}
+  #sheet.is-pdf .sheet-media.pdf-mode,#sheet.is-wide .sheet-media.viewer-mode{flex:1;max-height:none}
+  #sheet.is-pdf .pdf-stage,#sheet.is-wide .viewer-stage{max-height:none}
+  #sheet.is-pdf .pdf-stage object,#sheet.is-pdf .pdf-stage iframe{height:100%;min-height:420px;flex:1}
+}
+@media(min-width:1024px){
+  #app{grid-template-columns:218px minmax(0,1fr)}
+  #app #tabs button{justify-content:flex-start;gap:12px;padding:11px 14px}
+  #tabs [data-v=overview]::after{content:"Overview"}
+  #tabs [data-v=cats]::after{content:"Categories"}
+  #tabs [data-v=time]::after{content:"Timeline"}
+  #tabs [data-v=files]::after{content:"File Catalog"}
+  #app #fab::after{content:"  Search";font-size:13px;font-weight:700}
+  #toast{left:238px}
+  .brand-dock{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;width:100%}
+}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@keyframes spin{from{opacity:0;transform:rotate(-110deg) scale(.86)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="title-wrap">
+      <div class="title-ico" id="titleIco"></div>
+      <div id="title"></div>
+    </div>
+    <div class="header-actions">
+      <button class="net-pill" id="btnNet" title="Connection & sync status (click to sync now)"><i class="net-dot"></i><span id="netLbl">Online</span></button>
+      <input type="file" id="dirInput" webkitdirectory multiple class="hide" aria-label="Load local folder">
+      <button class="hbtn" id="btnLoadDir" title="Dynamically load any Category / Year / Month folder from your computer"><span>📂</span><span class="hlbl">Load Folder</span></button>
+      <button class="hbtn hide" id="btnResetDir" title="Return to built-in SkillHub snapshot"><span>↺</span><span class="hlbl">Reset</span></button>
+      <button class="hbtn" id="btnCsv" title="Export CSV"><span>⬇</span><span class="hlbl">CSV</span></button>
+      <button class="hbtn ico" id="btnTheme" title="Toggle light/dark" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pane" id="v-overview"></section>
+    <section class="pane hide" id="v-cats"></section>
+    <section class="pane hide" id="v-time"></section>
+
+    <section class="pane hide" id="v-files">
+      <div class="card" style="padding:14px 16px">
+        <div class="filters">
+          <input id="fSearch" placeholder="Search file, category, month... (/)" aria-label="Search files">
+          <select id="fCat" aria-label="Category"></select>
+          <select id="fYear" aria-label="Year"></select>
+          <select id="fMonth" aria-label="Month"></select>
+          <select id="fType" aria-label="File Type"></select>
+          <select id="fSort" aria-label="Sort order">
+            <option value="id-asc">Order ↑</option>
+            <option value="size-desc">Size ↓</option>
+            <option value="size-asc">Size ↑</option>
+            <option value="title-asc">Name A–Z</option>
+            <option value="month-asc">Month ↑</option>
+          </select>
+        </div>
+        <div class="flex" style="justify-content:space-between;margin-top:11px;padding-top:11px;border-top:1px solid var(--edge)">
+          <div class="flex" style="gap:6px">
+            <span id="fCount" class="mono mut" style="font-weight:700"></span>
+            <span id="fChips" class="pill-wrap"></span>
+          </div>
+          <div class="flex" style="gap:6px">
+            <div class="seg">
+              <button class="on" data-fview="grouped">Grouped</button>
+              <button data-fview="flat">Flat</button>
+            </div>
+            <button class="sm" id="btnExpCat">Expand</button>
+            <button class="sm" id="btnColCat">Collapse</button>
+            <button class="sm on" id="btnCsvFilt">⬇ CSV</button>
+          </div>
+        </div>
+      </div>
+      <div id="filesOut"></div>
+    </section>
+  </main>
+
+  <div id="dock">
+    <div class="brand-dock">
+      <span class="brand-sq">SH</span>
+      <div style="min-width:0">
+        <div class="b" style="font-size:13.5px;line-height:1.1">SkillHub</div>
+        <div class="mut" id="dockSub" style="font-size:10.5px">Portfolio Archive</div>
+      </div>
+    </div>
+    <nav id="tabs" aria-label="Primary views">
+      <button data-v="overview" aria-label="Overview" class="on"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+      <button data-v="cats" aria-label="Categories"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9h-9V3zM16 3.9A9 9 0 0120.1 8H16V3.9z"/></svg></button>
+      <button data-v="time" aria-label="Timeline"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button>
+      <button data-v="files" aria-label="File Catalog"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></button>
+    </nav>
+    <button id="fab" aria-label="Quick search catalog">⌕</button>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <div id="shade" class="hide"></div>
+  <div id="sheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var DEFAULT_RECORDS = [{"id":1,"category":"Certifications","year":"2026","month":"December","subfolder":"","title":"Answer Engine Optimization (AEO) Course Certificate BY CHRAN","fileName":"Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png","type":"PNG","sizeKB":127.9,"href":"Certifications/2026/December/Answer Engine Optimization (AEO) Course Certificate BY CHRAN.png"},{"id":2,"category":"Certifications","year":"2026","month":"July","subfolder":"","title":"Clean \u0026 Green Campus Initiative (21_july_2026)","fileName":"Clean \u0026 Green Campus Initiative (21_july_2026).png","type":"PNG","sizeKB":1743.4,"href":"Certifications/2026/July/Clean \u0026 Green Campus Initiative (21_july_2026).png"},{"id":3,"category":"Courses","year":"2026","month":"August","subfolder":"","title":"IBM Coursera - IBM Generative AI Engineering Professional Certificate - 11 Aug 2026","fileName":"IBM Coursera - IBM Generative AI Engineering Professional Certificate - 11 Aug 2026.jpg","type":"JPG","sizeKB":280.6,"href":"Courses/2026/August/IBM Coursera - IBM Generative AI Engineering Professional Certificate - 11 Aug 2026.jpg"},{"id":4,"category":"Courses","year":"2026","month":"August","subfolder":"","title":"IBM Coursera - IBM RAG and Agentic AI Professional Certificate - 14 Aug 2026","fileName":"IBM Coursera - IBM RAG and Agentic AI Professional Certificate - 14 Aug 2026.jpg","type":"JPG","sizeKB":268.2,"href":"Courses/2026/August/IBM Coursera - IBM RAG and Agentic AI Professional Certificate - 14 Aug 2026.jpg"},{"id":5,"category":"Courses","year":"2026","month":"August","subfolder":"","title":"IBM SkillsBuild - Artificial Intelligence Fundamentals - 10 Aug 2026","fileName":"IBM SkillsBuild - Artificial Intelligence Fundamentals - 10 Aug 2026.jpg","type":"JPG","sizeKB":154.3,"href":"Courses/2026/August/IBM SkillsBuild - Artificial Intelligence Fundamentals - 10 Aug 2026.jpg"},{"id":6,"category":"Courses","year":"2026","month":"August","subfolder":"","title":"Kaggle - Deep Learning - 09 Aug 2026","fileName":"Kaggle - Deep Learning - 09 Aug 2026.jpg","type":"JPG","sizeKB":108.2,"href":"Courses/2026/August/Kaggle - Deep Learning - 09 Aug 2026.jpg"},{"id":7,"category":"Courses","year":"2026","month":"August","subfolder":"","title":"Kaggle - Feature Engineering - 08 Aug 2026","fileName":"Kaggle - Feature Engineering - 08 Aug 2026.jpg","type":"JPG","sizeKB":110,"href":"Courses/2026/August/Kaggle - Feature Engineering - 08 Aug 2026.jpg"},{"id":8,"category":"Courses","year":"2026","month":"August","subfolder":"","title":"Kaggle - Intermediate Machine Learning - 08 Aug 2026","fileName":"Kaggle - Intermediate Machine Learning - 08 Aug 2026.jpg","type":"JPG","sizeKB":108.5,"href":"Courses/2026/August/Kaggle - Intermediate Machine Learning - 08 Aug 2026.jpg"},{"id":9,"category":"Courses","year":"2026","month":"August","subfolder":"","title":"Kaggle - ML Explainability - 09 Aug 2026","fileName":"Kaggle - ML Explainability - 09 Aug 2026.jpg","type":"JPG","sizeKB":110.3,"href":"Courses/2026/August/Kaggle - ML Explainability - 09 Aug 2026.jpg"},{"id":10,"category":"Courses","year":"2026","month":"August","subfolder":"","title":"OpenAI Academy - AI Foundations - 13 Aug 2026","fileName":"OpenAI Academy - AI Foundations - 13 Aug 2026.jpg","type":"JPG","sizeKB":120.3,"href":"Courses/2026/August/OpenAI Academy - AI Foundations - 13 Aug 2026.jpg"},{"id":11,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"AI Shiksha Course Certificate - Sai Charan Bhuthkuri","fileName":"AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png","type":"PNG","sizeKB":782.3,"href":"Courses/2026/December/AI Shiksha Course Certificate - Sai Charan Bhuthkuri.png"},{"id":12,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri","fileName":"Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png","type":"PNG","sizeKB":784.6,"href":"Courses/2026/December/Bazaar Shuruaat Course Certificate - Sai Charan Bhuthkuri.png"},{"id":13,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri","fileName":"Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png","type":"PNG","sizeKB":783.4,"href":"Courses/2026/December/Bhagavad Gita Course Certificate - Sai Charan Bhuthkuri.png"},{"id":14,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"Digital Suraksha Course Certificate - Sai Charan Bhuthkuri","fileName":"Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png","type":"PNG","sizeKB":789.9,"href":"Courses/2026/December/Digital Suraksha Course Certificate - Sai Charan Bhuthkuri.png"},{"id":15,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"HP LIFE - Agile Project Management Certificate BY CHRAN","fileName":"HP LIFE - Agile Project Management Certificate BY CHRAN.pdf","type":"PDF","sizeKB":146.6,"href":"Courses/2026/December/HP LIFE - Agile Project Management Certificate BY CHRAN.pdf"},{"id":16,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"HP LIFE - AI for Business Professionals Certificate BY CHRAN","fileName":"HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf","type":"PDF","sizeKB":144.1,"href":"Courses/2026/December/HP LIFE - AI for Business Professionals Certificate BY CHRAN.pdf"},{"id":17,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"HP LIFE - Business Email Certificate BY CHRAN","fileName":"HP LIFE - Business Email Certificate BY CHRAN.pdf","type":"PDF","sizeKB":139.1,"href":"Courses/2026/December/HP LIFE - Business Email Certificate BY CHRAN.pdf"},{"id":18,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN","fileName":"HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf","type":"PDF","sizeKB":145.8,"href":"Courses/2026/December/HP LIFE - Critical Thinking in the AI Era Certificate BY CHRAN.pdf"},{"id":19,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN","fileName":"HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf","type":"PDF","sizeKB":149.7,"href":"Courses/2026/December/HP LIFE - Customer Experience (CX) for Business Success Certificate BY CHRAN.pdf"},{"id":20,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"HP LIFE - Data Storytelling Basics Certificate BY CHRAN","fileName":"HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf","type":"PDF","sizeKB":146.9,"href":"Courses/2026/December/HP LIFE - Data Storytelling Basics Certificate BY CHRAN.pdf"},{"id":21,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN","fileName":"HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf","type":"PDF","sizeKB":144.8,"href":"Courses/2026/December/HP LIFE - Introduction to Cybersecurity Awareness Certificate BY CHRAN.pdf"},{"id":22,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN","fileName":"HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf","type":"PDF","sizeKB":147.8,"href":"Courses/2026/December/HP LIFE - Professional Networking for Career Growth Certificate BY CHRAN.pdf"},{"id":23,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN","fileName":"HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf","type":"PDF","sizeKB":144.4,"href":"Courses/2026/December/HP LIFE - Strategic Planning in the AI Age Certificate BY CHRAN.pdf"},{"id":24,"category":"Courses","year":"2026","month":"December","subfolder":"","title":"Paisa Samajh Course Certificate - Sai Charan Bhuthkuri","fileName":"Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png","type":"PNG","sizeKB":779.2,"href":"Courses/2026/December/Paisa Samajh Course Certificate - Sai Charan Bhuthkuri.png"},{"id":25,"category":"Courses","year":"2026","month":"October","subfolder":"","title":"IndiaAI Simplilearn SkillUP - YUVA AI FOR ALL","fileName":"IndiaAI Simplilearn SkillUP - YUVA AI FOR ALL.jpg","type":"JPG","sizeKB":182.6,"href":"Courses/2026/October/IndiaAI Simplilearn SkillUP - YUVA AI FOR ALL.jpg"},{"id":26,"category":"Courses","year":"2026","month":"September","subfolder":"","title":"Kaggle - Intro to Machine Learning - 09 Sep 2026","fileName":"Kaggle - Intro to Machine Learning - 09 Sep 2026.jpg","type":"JPG","sizeKB":112.2,"href":"Courses/2026/September/Kaggle - Intro to Machine Learning - 09 Sep 2026.jpg"},{"id":27,"category":"Hackathons","year":"2026","month":"August","subfolder":"","title":"INCEPTIA Hackathon(7–8 August)","fileName":"INCEPTIA Hackathon(7–8 August).png","type":"PNG","sizeKB":1257.1,"href":"Hackathons/2026/August/INCEPTIA Hackathon(7–8 August).png"},{"id":28,"category":"Hackathons","year":"2026","month":"August","subfolder":"","title":"Neurobots National Level Hackathon 2026(7–8 August 2026)","fileName":"Neurobots National Level Hackathon 2026(7–8 August 2026).png","type":"PNG","sizeKB":1507.8,"href":"Hackathons/2026/August/Neurobots National Level Hackathon 2026(7–8 August 2026).png"},{"id":29,"category":"Hackathons","year":"2026","month":"August","subfolder":"","title":"OBLIVION’26 – 24 Hours Inter-College Hackathon(28–29 August 2026) ","fileName":"OBLIVION’26 – 24 Hours Inter-College Hackathon(28–29 August 2026) .png","type":"PNG","sizeKB":1535.8,"href":"Hackathons/2026/August/OBLIVION’26 – 24 Hours Inter-College Hackathon(28–29 August 2026) .png"},{"id":30,"category":"Hackathons","year":"2026","month":"July","subfolder":"","title":"CODEAMBLE(25_26_july_2026)","fileName":"CODEAMBLE(25_26_july_2026).png","type":"PNG","sizeKB":1745.9,"href":"Hackathons/2026/July/CODEAMBLE(25_26_july_2026).png"},{"id":31,"category":"Hackathons","year":"2026","month":"July","subfolder":"","title":"Gemmify Hackathon Challenge (25_july_2026)","fileName":"Gemmify Hackathon Challenge (25_july_2026).png","type":"PNG","sizeKB":1532.6,"href":"Hackathons/2026/July/Gemmify Hackathon Challenge (25_july_2026).png"},{"id":32,"category":"Hackathons","year":"2026","month":"July","subfolder":"","title":"MICROSOFT HQ 2026(28_29_2026)","fileName":"MICROSOFT HQ 2026(28_29_2026).png","type":"PNG","sizeKB":1922.7,"href":"Hackathons/2026/July/MICROSOFT HQ 2026(28_29_2026).png"},{"id":33,"category":"Hackathons","year":"2026","month":"July","subfolder":"","title":"TRINETRA - 2th place (8_9_july_2026)","fileName":"TRINETRA - 2th place (8_9_july_2026).png","type":"PNG","sizeKB":1625.7,"href":"Hackathons/2026/July/TRINETRA - 2th place (8_9_july_2026).png"},{"id":34,"category":"Hackathons","year":"2026","month":"July","subfolder":"","title":"TRINETRA- participate (8_9_july_2026)","fileName":"TRINETRA- participate (8_9_july_2026).png","type":"PNG","sizeKB":1654.9,"href":"Hackathons/2026/July/TRINETRA- participate (8_9_july_2026).png"},{"id":35,"category":"Hackathons","year":"2026","month":"October","subfolder":"","title":"ALGOTHON_26 - Algoxilla - BY SAICHARAN","fileName":"ALGOTHON_26 - Algoxilla - BY SAICHARAN.pdf","type":"PDF","sizeKB":2110.4,"href":"Hackathons/2026/October/ALGOTHON_26 - Algoxilla - BY SAICHARAN.pdf"},{"id":36,"category":"Hackathons","year":"2026","month":"October","subfolder":"","title":"CodeAxis Round 2 - We Code Code - BY SAICHARAN","fileName":"CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf","type":"PDF","sizeKB":466.4,"href":"Hackathons/2026/October/CodeAxis Round 2 - We Code Code - BY SAICHARAN.pdf"},{"id":37,"category":"Hackathons","year":"2026","month":"October","subfolder":"","title":"CodeVerse India 2026 - We Code Code - BY SAICHARAN","fileName":"CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf","type":"PDF","sizeKB":466.4,"href":"Hackathons/2026/October/CodeVerse India 2026 - We Code Code - BY SAICHARAN.pdf"},{"id":38,"category":"Hackathons","year":"2026","month":"October","subfolder":"","title":"HackWithHyderabad 3.0 – 3 October 2026 – Microsoft Office, Hyderabad","fileName":"HackWithHyderabad 3.0 – 3 October 2026 – Microsoft Office, Hyderabad.png","type":"PNG","sizeKB":1462.3,"href":"Hackathons/2026/October/HackWithHyderabad 3.0 – 3 October 2026 – Microsoft Office, Hyderabad.png"},{"id":39,"category":"Hackathons","year":"2026","month":"October","subfolder":"","title":"HacXLerate 2026 – 5–11 October 2026 – byteXL","fileName":"HacXLerate 2026 – 5–11 October 2026 – byteXL.png","type":"PNG","sizeKB":1991,"href":"Hackathons/2026/October/HacXLerate 2026 – 5–11 October 2026 – byteXL.png"},{"id":40,"category":"Hackathons","year":"2026","month":"October","subfolder":"","title":"IEEE 24-Hour Tech for Good Hackathon – 12–13 October 2026 – BVRIT Hyderabad","fileName":"IEEE 24-Hour Tech for Good Hackathon – 12–13 October 2026 – BVRIT Hyderabad.png","type":"PNG","sizeKB":2003,"href":"Hackathons/2026/October/IEEE 24-Hour Tech for Good Hackathon – 12–13 October 2026 – BVRIT Hyderabad.png"},{"id":41,"category":"Hackathons","year":"2026","month":"October","subfolder":"","title":"MegathonX 2026 – 10–11 October 2026 – IIIT Hyderabad","fileName":"MegathonX 2026 – 10–11 October 2026 – IIIT Hyderabad.png","type":"PNG","sizeKB":1385,"href":"Hackathons/2026/October/MegathonX 2026 – 10–11 October 2026 – IIIT Hyderabad.png"},{"id":42,"category":"Hackathons","year":"2026","month":"October","subfolder":"","title":"Odoo × LDCE Ahmedabad Hackathon – 3–4 October 2026 – LDCE, Ahmedabad","fileName":"Odoo × LDCE Ahmedabad Hackathon – 3–4 October 2026 – LDCE, Ahmedabad.png","type":"PNG","sizeKB":1417.7,"href":"Hackathons/2026/October/Odoo × LDCE Ahmedabad Hackathon – 3–4 October 2026 – LDCE, Ahmedabad.png"},{"id":43,"category":"Hackathons","year":"2026","month":"October","subfolder":"","title":"Open Source Sprint – 14–15 October 2026 – Malla Reddy University, Hyderabad","fileName":"Open Source Sprint – 14–15 October 2026 – Malla Reddy University, Hyderabad.png","type":"PNG","sizeKB":1504.4,"href":"Hackathons/2026/October/Open Source Sprint – 14–15 October 2026 – Malla Reddy University, Hyderabad.png"},{"id":44,"category":"Hackathons","year":"2026","month":"October","subfolder":"","title":"VJ Hackathon 2K26 – 14–15 October 2026 – VNRVJIET, Hyderabad","fileName":"VJ Hackathon 2K26 – 14–15 October 2026 – VNRVJIET, Hyderabad.png","type":"PNG","sizeKB":2290.5,"href":"Hackathons/2026/October/VJ Hackathon 2K26 – 14–15 October 2026 – VNRVJIET, Hyderabad.png"},{"id":45,"category":"Hackathons","year":"2026","month":"October","subfolder":"","title":"WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN","fileName":"WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf","type":"PDF","sizeKB":466.4,"href":"Hackathons/2026/October/WCC Forge 48 Round 2 - We Code Code - BY SAICHARAN.pdf"},{"id":46,"category":"Hackathons","year":"2026","month":"September","subfolder":"","title":"HackIndia Spark 10 – September 27–28, 2026","fileName":"HackIndia Spark 10 – September 27–28, 2026.png","type":"PNG","sizeKB":1516.5,"href":"Hackathons/2026/September/HackIndia Spark 10 – September 27–28, 2026.png"},{"id":47,"category":"Hackathons","year":"2026","month":"September","subfolder":"","title":"HackIndia Spark 10 (12_13 sep\u00262026)","fileName":"HackIndia Spark 10 (12_13 sep\u00262026).png","type":"PNG","sizeKB":1321.9,"href":"Hackathons/2026/September/HackIndia Spark 10 (12_13 sep\u00262026).png"},{"id":48,"category":"Internships","year":"2026","month":"December","subfolder":"Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027","title":"Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri","fileName":"Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf","type":"PDF","sizeKB":193.7,"href":"Internships/2026/December/Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027/Internship Offer Letter - Cyber Security Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf"},{"id":49,"category":"Internships","year":"2026","month":"December","subfolder":"Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027","title":"Week_1_Common_Cyber_Threats","fileName":"Week_1_Common_Cyber_Threats.docx","type":"DOCX","sizeKB":74.8,"href":"Internships/2026/December/Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027/Week_1_Common_Cyber_Threats.docx"},{"id":50,"category":"Internships","year":"2026","month":"December","subfolder":"Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027","title":"Week_2_Passwords_and_Accounts","fileName":"Week_2_Passwords_and_Accounts.docx","type":"DOCX","sizeKB":592.2,"href":"Internships/2026/December/Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027/Week_2_Passwords_and_Accounts.docx"},{"id":51,"category":"Internships","year":"2026","month":"December","subfolder":"Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027","title":"Week_3_Check_a_Websites_Security","fileName":"Week_3_Check_a_Websites_Security.docx","type":"DOCX","sizeKB":742.1,"href":"Internships/2026/December/Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027/Week_3_Check_a_Websites_Security.docx"},{"id":52,"category":"Internships","year":"2026","month":"December","subfolder":"Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027","title":"Week_4_Study_a_Breach_and_Write_a_Policy","fileName":"Week_4_Study_a_Breach_and_Write_a_Policy.docx","type":"DOCX","sizeKB":9.1,"href":"Internships/2026/December/Cyber Security Winter Internship -  28 Dec 2026 – 25 Jan 2027/Week_4_Study_a_Breach_and_Write_a_Policy.docx"},{"id":53,"category":"Internships","year":"2026","month":"December","subfolder":"SEO Winter Internship - 28 Dec 2026 – 25 Jan 2027","title":"Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri","fileName":"Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf","type":"PDF","sizeKB":193.8,"href":"Internships/2026/December/SEO Winter Internship - 28 Dec 2026 – 25 Jan 2027/Internship Offer Letter - SEO Winter Internship - YuvaIntern - Sai Charan Bhuthkuri.pdf"},{"id":54,"category":"Internships","year":"2026","month":"December","subfolder":"SEO Winter Internship - 28 Dec 2026 – 25 Jan 2027","title":"Week_1_How_Search_Works","fileName":"Week_1_How_Search_Works.docx","type":"DOCX","sizeKB":668.5,"href":"Internships/2026/December/SEO Winter Internship - 28 Dec 2026 – 25 Jan 2027/Week_1_How_Search_Works.docx"},{"id":55,"category":"Internships","year":"2026","month":"December","subfolder":"SEO Winter Internship - 28 Dec 2026 – 25 Jan 2027","title":"Week_2_Keyword_Research","fileName":"Week_2_Keyword_Research.docx","type":"DOCX","sizeKB":20.3,"href":"Internships/2026/December/SEO Winter Internship - 28 Dec 2026 – 25 Jan 2027/Week_2_Keyword_Research.docx"}];
+
+var CAT_ORDER = ["Certifications","Courses","Hackathons","Internships","Projects","Workshops"];
+var CAT_COLOR = {
+  Certifications:"yellow",
+  Courses:"blue",
+  Hackathons:"purple",
+  Internships:"green",
+  Projects:"cyan",
+  Workshops:"orange"
+};
+var CAT_SHORT = {
+  Certifications:"Certs",
+  Courses:"Courses",
+  Hackathons:"Hackathons",
+  Internships:"Interns",
+  Projects:"Projects",
+  Workshops:"Workshops"
+};
+var shortCat = function(c){ return CAT_SHORT[c] || c; };
+var FMT_COLOR = {
+  PDF:"red",
+  PNG:"blue", WEBP:"blue", GIF:"blue", SVG:"cyan", BMP:"blue", AVIF:"blue", ICO:"blue",
+  JPG:"green", JPEG:"teal", TIF:"green", TIFF:"green",
+  DOCX:"indigo", DOC:"indigo", ODT:"indigo", RTF:"indigo",
+  XLSX:"green", XLS:"green", CSV:"teal", TSV:"teal", ODS:"green",
+  PPTX:"orange", PPT:"orange", ODP:"orange",
+  MP4:"orange", WEBM:"orange", MOV:"orange", OGV:"orange", M4V:"orange", MKV:"orange",
+  MP3:"pink", WAV:"pink", OGG:"pink", M4A:"pink", AAC:"pink", FLAC:"pink", OPUS:"pink",
+  MD:"cyan", TXT:"teal", JSON:"yellow", XML:"orange", YAML:"purple", YML:"purple",
+  HTML:"orange", HTM:"orange", CSS:"blue", JS:"yellow", TS:"blue", PY:"green", SQL:"cyan", LOG:"gray"
+};
+var MONTH_ORDER = ["January","February","March","April","May","June","July","August","September","October","November","December","General"];
+var VIEW_ICONS = {
+  overview:'<svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>',
+  cats:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9h-9V3zM16 3.9A9 9 0 0120.1 8H16V3.9z"/></svg>',
+  time:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  files:'<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>'
+};
+
+var RECORDS = DEFAULT_RECORDS.slice();
+var sourceLabel = "Built-in SkillHub snapshot (Dec 28, 2026)";
+var activeBlobUrls = [];
+
+/* Offline Storage (IndexedDB file cache + persistent state + auto-sync queue) */
+var STORE_STATE = "skillhub-ui-state";
+var STORE_QUEUE = "skillhub-sync-queue";
+var STORE_SNAP = "skillhub-folder-snap";
+var DB_NAME = "skillhub-offline-db";
+var DB_STORE = "files";
+var MAX_CACHE_BYTES = 15 * 1024 * 1024;
+var dbPromise = null;
+function openOfflineDB(){
+  if(dbPromise) return dbPromise;
+  if(!window.indexedDB) return Promise.resolve(null);
+  dbPromise = new Promise(function(resolve){
+    try{
+      var req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = function(e){
+        var db = e.target.result;
+        if(!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+      };
+      req.onsuccess = function(e){ resolve(e.target.result); };
+      req.onerror = function(){ resolve(null); };
+    }catch(e){ resolve(null); }
+  });
+  return dbPromise;
+}
+function idbPut(key, val){
+  return openOfflineDB().then(function(db){
+    if(!db) return;
+    return new Promise(function(resolve){
+      try{
+        var tx = db.transaction(DB_STORE,"readwrite");
+        tx.objectStore(DB_STORE).put(val, key);
+        tx.oncomplete = resolve; tx.onerror = resolve;
+      }catch(e){ resolve(); }
+    });
+  });
+}
+function idbGet(key){
+  return openOfflineDB().then(function(db){
+    if(!db) return null;
+    return new Promise(function(resolve){
+      try{
+        var tx = db.transaction(DB_STORE,"readonly");
+        var req = tx.objectStore(DB_STORE).get(key);
+        req.onsuccess = function(){ resolve(req.result || null); };
+        req.onerror = function(){ resolve(null); };
+      }catch(e){ resolve(null); }
+    });
+  });
+}
+function idbDel(key){
+  return openOfflineDB().then(function(db){
+    if(!db) return;
+    return new Promise(function(resolve){
+      try{
+        var tx = db.transaction(DB_STORE,"readwrite");
+        tx.objectStore(DB_STORE).delete(key);
+        tx.oncomplete = resolve; tx.onerror = resolve;
+      }catch(e){ resolve(); }
+    });
+  });
+}
+function fetchWithCache(url, asType, fileKey){
+  if(/^blob:/i.test(url)){
+    return fetch(url).then(function(res){
+      if(!res.ok) throw new Error("HTTP "+res.status);
+      return asType==="text" ? res.text() : res.arrayBuffer();
+    });
+  }
+  var cKey = "f:" + (fileKey || url);
+  var readCached = function(){
+    return idbGet(cKey).then(function(entry){
+      if(!entry) return null;
+      return asType==="text" ? new TextDecoder().decode(entry.buf) : entry.buf;
+    });
+  };
+  if(!navigator.onLine){
+    return readCached().then(function(cached){
+      if(cached!==null) return cached;
+      throw new Error("OFFLINE_UNCACHED");
+    });
+  }
+  return fetch(url).then(function(res){
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    return res.arrayBuffer();
+  }).then(function(buf){
+    if(buf && buf.byteLength <= MAX_CACHE_BYTES){
+      idbPut(cKey, {buf:buf, ts:Date.now()});
+    }
+    return asType==="text" ? new TextDecoder().decode(buf) : buf;
+  }).catch(function(err){
+    return readCached().then(function(cached){
+      if(cached!==null) return cached;
+      throw err;
+    });
+  });
+}
+
+/* Sync Queue & Live Online/Offline Status */
+var syncQueue = [];
+try{ syncQueue = JSON.parse(localStorage.getItem(STORE_QUEUE)||"[]") || []; }catch(e){ syncQueue=[]; }
+var isSyncing = false;
+var $btnNet = document.getElementById("btnNet"), $netLbl = document.getElementById("netLbl");
+function saveQueue(){ try{ localStorage.setItem(STORE_QUEUE, JSON.stringify(syncQueue)); }catch(e){} }
+function updateNetUI(state){
+  var online = navigator.onLine;
+  $btnNet.classList.toggle("offline", !online && !isSyncing);
+  $btnNet.classList.toggle("syncing", !!isSyncing);
+  if(isSyncing){
+    $netLbl.textContent = "Syncing…";
+  } else if(!online){
+    $netLbl.textContent = syncQueue.length ? ("Offline · "+syncQueue.length) : "Offline";
+  } else if(syncQueue.length){
+    $netLbl.textContent = "Online · "+syncQueue.length+" pending";
+  } else {
+    $netLbl.textContent = state==="synced" ? "Synced" : "Online";
+  }
+}
+function queueChange(type, payload){
+  syncQueue.push({type:type, payload:payload||{}, ts:Date.now()});
+  if(syncQueue.length>50) syncQueue = syncQueue.slice(-50);
+  saveQueue();
+  updateNetUI();
+  if(navigator.onLine) flushSync(false);
+}
+function persistUIState(){
+  try{
+    localStorage.setItem(STORE_STATE, JSON.stringify({
+      view:S.view, catMetric:S.catMetric, fView:S.fView, fOpen:S.fOpen, f:S.f
+    }));
+  }catch(e){}
+}
+function restoreUIState(){
+  try{
+    var raw = localStorage.getItem(STORE_STATE);
+    if(!raw) return;
+    var st = JSON.parse(raw);
+    if(!st || typeof st!=="object") return;
+    if(st.view && ["overview","cats","time","files"].indexOf(st.view)>=0) S.view=st.view;
+    if(st.catMetric==="size"||st.catMetric==="count") S.catMetric=st.catMetric;
+    if(st.fView==="flat"||st.fView==="grouped") S.fView=st.fView;
+    if(st.fOpen && typeof st.fOpen==="object") S.fOpen=st.fOpen;
+    if(st.f && typeof st.f==="object"){
+      S.f = {q:st.f.q||"",cat:st.f.cat||"",year:st.f.year||"",month:st.f.month||"",type:st.f.type||"",sort:st.f.sort||"id-asc"};
+    }
+  }catch(e){}
+}
+function flushSync(manual){
+  if(isSyncing) return;
+  if(!navigator.onLine){
+    updateNetUI();
+    if(manual) toast("Currently offline — "+syncQueue.length+" change(s) queued");
+    return;
+  }
+  isSyncing = true;
+  updateNetUI();
+  var count = syncQueue.length;
+  var work = Promise.resolve();
+  if(count > 0 && "caches" in window && /^https?:$/i.test(location.protocol)){
+    work = caches.open("skillhub-offline-v1").then(function(cache){
+      return cache.add("./index.html").catch(function(){});
+    }).catch(function(){});
+  }
+  work.then(function(){
+    setTimeout(function(){
+      syncQueue = [];
+      saveQueue();
+      isSyncing = false;
+      updateNetUI("synced");
+      if(count>0) toast("Synced "+count+" offline change"+(count===1?"":"s"));
+      else if(manual) toast("All data is up to date");
+    }, 320);
+  });
+}
+window.addEventListener("online", function(){
+  updateNetUI();
+  if(syncQueue.length) flushSync(false);
+  else toast("Back online — synced");
+});
+window.addEventListener("offline", function(){
+  updateNetUI();
+  toast("You're offline — cached files & local features stay available");
+});
+$btnNet.onclick = function(){ flushSync(true); };
+
+/* Register Service Worker (HTTP/HTTPS only — safe no-op on file://) */
+if("serviceWorker" in navigator && /^https?:$/i.test(location.protocol)){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
+}
+
+/* Helpers */
+var el = function(id){ return document.getElementById(id); };
+var app = el("app");
+var $sheet = el("sheet"), $shade = el("shade"), $title = el("title"), $titleIco = el("titleIco");
+var $fSearch = el("fSearch"), $fCat = el("fCat"), $fYear = el("fYear"), $fMonth = el("fMonth"), $fType = el("fType");
+var $fCount = el("fCount"), $fChips = el("fChips"), $filesOut = el("filesOut");
+var $vOverview = el("v-overview"), $vCats = el("v-cats"), $vTime = el("v-time"), $vFiles = el("v-files");
+var $toast = el("toast"), $dockSub = el("dockSub");
+var ESC_MAP = {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"};
+var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(m){return ESC_MAP[m];}); };
+var enc = function(p){ if(/^blob:|^https?:/.test(p)) return p; return String(p).split("/").map(encodeURIComponent).join("/"); };
+var fmtKB = function(kb){ return Number(kb).toLocaleString("en-IN",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB"; };
+var fmtSZ = function(kb){ return kb>=1024 ? (kb/1024).toFixed(2)+" MB" : fmtKB(kb); };
+var cv = function(name){ return "var(--rn-"+name+")"; };
+var catColor = function(c){ return cv(CAT_COLOR[c]||"blue"); };
+var mIdx = function(m){ var i=MONTH_ORDER.indexOf(m); return i<0?99:i; };
+var rgbCache = {};
+var rgb = function(v){
+  if(rgbCache[v]) return rgbCache[v];
+  var i=document.createElement("i"); i.style.color=v; app.appendChild(i);
+  var c=getComputedStyle(i).color; i.remove();
+  rgbCache[v]=c; return c;
+};
+var EXT_KIND = {};
+(function(){
+  var groups = {
+    pdf:["PDF"],
+    image:["PNG","JPG","JPEG","GIF","WEBP","SVG","BMP","ICO","AVIF","TIF","TIFF"],
+    video:["MP4","WEBM","MOV","OGV","M4V","MKV"],
+    audio:["MP3","WAV","OGG","M4A","AAC","FLAC","OPUS"],
+    docx:["DOCX"],
+    sheet:["XLSX","XLS","ODS","CSV","TSV"],
+    text:["TXT","MD","MARKDOWN","JSON","XML","YAML","YML","HTML","HTM","CSS","JS","MJS","TS","JSX","TSX","PY","JAVA","C","CPP","CC","H","HPP","CS","GO","RS","PHP","RB","SQL","SH","BAT","PS1","INI","CFG","CONF","LOG","ENV","TOML","PROPERTIES","GITIGNORE"]
+  };
+  Object.keys(groups).forEach(function(k){ groups[k].forEach(function(e){ EXT_KIND[e]=k; }); });
+})();
+var getKind = function(t){ return EXT_KIND[String(t||"").toUpperCase()] || "other"; };
+var toastT;
+function toast(msg){ $toast.textContent=msg; $toast.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(function(){$toast.classList.remove("show");},2600); }
+
+/* Lazy CDN Script Loader (loads heavy viewers only on demand) */
+var libCache = {};
+function loadScript(url){
+  if(libCache[url]) return libCache[url];
+  libCache[url] = new Promise(function(resolve, reject){
+    var s=document.createElement("script");
+    s.src=url; s.async=true;
+    s.onload=resolve;
+    s.onerror=function(){ delete libCache[url]; reject(new Error("Failed to load "+url)); };
+    document.head.appendChild(s);
+  });
+  return libCache[url];
+}
+var CDN_PDF = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+var CDN_PDF_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+var CDN_MAMMOTH = "https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js";
+var CDN_XLSX = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+
+/* Computed Stats (single-pass O(N)) */
+var TOTAL=0, TOTAL_KB=0, catStats=[], fmtStats=[], years=[], months=[], timeStats=[];
+function recompute(){
+  TOTAL = RECORDS.length;
+  TOTAL_KB = 0;
+  var ym={}, mm={}, fm={}, tm={}, cm={};
+  var allCats = CAT_ORDER.slice();
+  for(var i=0;i<allCats.length;i++){
+    cm[allCats[i]] = {name:allCats[i], col:catColor(allCats[i]), count:0, sizeKB:0, ms:{}, months:0, items:[]};
+  }
+  for(var j=0;j<TOTAL;j++){
+    var r = RECORDS[j];
+    r._url = enc(r.href);
+    r._q = (r.title+" "+r.fileName+" "+r.category+" "+r.year+" "+r.month+" "+r.subfolder+" "+r.type).toLowerCase();
+    TOTAL_KB += r.sizeKB;
+    ym[r.year]=1; mm[r.month]=1;
+    var f=fm[r.type]||(fm[r.type]={type:r.type,count:0,sizeKB:0});
+    f.count++; f.sizeKB+=r.sizeKB;
+    var c=cm[r.category];
+    if(!c){ allCats.push(r.category); c=cm[r.category]={name:r.category,col:catColor(r.category),count:0,sizeKB:0,ms:{},months:0,items:[]}; }
+    c.count++; c.sizeKB+=r.sizeKB; c.ms[r.year+"/"+r.month]=1; c.items.push(r);
+    var tk=r.year+"-"+r.month;
+    var t=tm[tk]||(tm[tk]={key:tk,year:r.year,month:r.month,count:0,sizeKB:0,byCat:{}});
+    t.count++; t.sizeKB+=r.sizeKB; t.byCat[r.category]=(t.byCat[r.category]||0)+1;
+  }
+  years = Object.keys(ym).sort();
+  months = Object.keys(mm).sort(function(a,b){return mIdx(a)-mIdx(b);});
+  var activeCats = 0;
+  catStats = allCats.map(function(name){
+    var c = cm[name];
+    c.share = TOTAL ? c.count/TOTAL*100 : 0;
+    c.sizeShare = TOTAL_KB ? c.sizeKB/TOTAL_KB*100 : 0;
+    c.months = Object.keys(c.ms).length;
+    if(c.count>0) activeCats++;
+    return c;
+  });
+  fmtStats = Object.keys(fm).map(function(k){
+    var f=fm[k]; f.share=TOTAL?f.count/TOTAL*100:0; f.sizeShare=TOTAL_KB?f.sizeKB/TOTAL_KB*100:0; f.col=cv(FMT_COLOR[k]||"gray"); return f;
+  }).sort(function(a,b){return b.count-a.count;});
+  timeStats = Object.keys(tm).map(function(k){return tm[k];}).sort(function(a,b){
+    return a.year.localeCompare(b.year) || mIdx(a.month)-mIdx(b.month);
+  });
+  $dockSub.textContent = TOTAL+" files · "+activeCats+" active";
+}
+
+function conicFromPairs(pairs){
+  var tot = pairs.reduce(function(s,p){return s+p[0];},0)||1;
+  var deg=0, stops=[];
+  pairs.forEach(function(p){
+    if(p[0]<=0) return;
+    var span = p[0]/tot*360;
+    stops.push(p[1]+" "+deg.toFixed(1)+"deg "+(deg+span).toFixed(1)+"deg");
+    deg+=span;
+  });
+  return stops.length ? "conic-gradient("+stops.join(",")+")" : "var(--cell-2)";
+}
+
+/* State */
+var S = {
+  view:"overview",
+  catMetric:"count",
+  catSort:{k:"count",d:"desc"},
+  fView:"grouped",
+  fOpen:{Courses:true,Hackathons:true,Internships:true,Certifications:true},
+  f:{q:"",cat:"",year:"",month:"",type:"",sort:"id-asc"},
+  flatSort:{k:"id",d:"asc"},
+  prevList:[], prevIdx:-1
+};
+var charts=[];
+function killCharts(){ charts.forEach(function(c){try{c.destroy();}catch(e){}}); charts=[]; }
+
+/* Theme */
+var themePref="";
+try{ themePref=localStorage.getItem("skillhub-theme")||""; }catch(e){}
+function applyTheme(t){
+  app.classList.remove("light","dark");
+  if(t==="light"||t==="dark") app.classList.add(t);
+  rgbCache = {};
+  el("btnTheme").textContent = t==="dark"?"☀":t==="light"?"☾":"◐";
+  try{ localStorage.setItem("skillhub-theme",t); }catch(e){}
+}
+applyTheme(themePref);
+el("btnTheme").onclick = function(){
+  var isDark = app.classList.contains("dark") || (!app.classList.contains("light") && matchMedia("(prefers-color-scheme:dark)").matches);
+  applyTheme(isDark?"light":"dark"); render();
+};
+
+/* Dynamic Local Folder Loader */
+el("btnLoadDir").onclick = function(){ el("dirInput").click(); };
+el("dirInput").onchange = function(e){
+  var flist = Array.prototype.slice.call(e.target.files||[]);
+  if(!flist.length) return;
+  activeBlobUrls.forEach(function(u){ URL.revokeObjectURL(u); });
+  activeBlobUrls = [];
+  var parsed=[], idx=1;
+  flist.forEach(function(f){
+    var rel = (f.webkitRelativePath||f.name).replace(/\\/g,"/");
+    var segs = rel.split("/");
+    if(segs.length>1) segs.shift(); // drop root folder name
+    if(segs.some(function(s){return s.charAt(0)===".";})) return; // skip hidden (.git, .riddlenote)
+    var fname = segs[segs.length-1];
+    if(!fname || fname.toLowerCase()==="readme.md" || fname.toLowerCase()==="index.html") return;
+    var cat = segs.length>=2 ? segs[0] : "Uncategorized";
+    var year = segs.length>=3 ? segs[1] : "—";
+    var month = segs.length>=4 ? segs[2] : "General";
+    var sub = segs.length>=5 ? segs.slice(3,segs.length-1).join(" / ") : "";
+    var extMatch = fname.match(/\.([^.]+)$/);
+    var ext = extMatch ? extMatch[1].toUpperCase() : "FILE";
+    var title = fname.replace(/\.[^.]+$/,"");
+    var burl = URL.createObjectURL(f);
+    activeBlobUrls.push(burl);
+    parsed.push({
+      id:idx++, category:cat, year:year, month:month, subfolder:sub,
+      title:title, fileName:fname, type:ext, sizeKB:Math.round(f.size/102.4)/10, href:burl
+    });
+  });
+  if(!parsed.length){ toast("No files found in selected folder"); return; }
+  RECORDS = parsed;
+  sourceLabel = "Loaded dynamically from local folder ("+parsed.length+" files)";
+  el("btnResetDir").classList.remove("hide");
+  // Save metadata snapshot for offline restart
+  var snap = parsed.map(function(r){ return {id:r.id,category:r.category,year:r.year,month:r.month,subfolder:r.subfolder,title:r.title,fileName:r.fileName,type:r.type,sizeKB:r.sizeKB,href:r.href}; });
+  idbPut(STORE_SNAP, {records:snap, ts:Date.now()});
+  queueChange("folder_load", {count:parsed.length});
+  recompute(); initDropdowns(); render();
+  toast("Loaded "+parsed.length+" files dynamically!");
+};
+el("btnResetDir").onclick = function(){
+  activeBlobUrls.forEach(function(u){ URL.revokeObjectURL(u); });
+  activeBlobUrls = [];
+  RECORDS = DEFAULT_RECORDS.slice();
+  sourceLabel = "Built-in SkillHub snapshot (Dec 28, 2026)";
+  el("btnResetDir").classList.add("hide");
+  el("dirInput").value = "";
+  idbDel(STORE_SNAP);
+  queueChange("folder_reset", {});
+  recompute(); initDropdowns(); render();
+  toast("Restored built-in SkillHub snapshot");
+};
+
+/* Navigation */
+var TITLES = {
+  overview:["SkillHub Dashboard","Sai Charan Bhuthkuri · Category / Year / Month Portfolio Archive"],
+  cats:["Categories Overview","Distribution & storage across all 6 SkillHub categories"],
+  time:["Timeline & Activity Matrix","Chronological breakdown across Year & Month folders"],
+  files:["File Catalog","Filter by Category, Year, Month & Format · click to open or preview"]
+};
+function goTab(v){
+  S.view=v;
+  $vOverview.classList.toggle("hide",v!=="overview");
+  $vCats.classList.toggle("hide",v!=="cats");
+  $vTime.classList.toggle("hide",v!=="time");
+  $vFiles.classList.toggle("hide",v!=="files");
+  document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on",b.dataset.v===v); });
+  $titleIco.innerHTML = VIEW_ICONS[v];
+  el("v-"+v).scrollTop=0;
+  render();
+}
+document.querySelectorAll("#tabs button").forEach(function(b){ b.onclick=function(){goTab(b.dataset.v);}; });
+el("fab").onclick = function(){ goTab("files"); setTimeout(function(){el("fSearch").focus();},120); };
+
+function jumpCatalog(opts){
+  S.f = {q:opts.q||"",cat:opts.cat||"",year:opts.year||"",month:opts.month||"",type:opts.type||"",sort:S.f.sort};
+  el("fSearch").value=S.f.q; el("fCat").value=S.f.cat; el("fYear").value=S.f.year;
+  el("fMonth").value=S.f.month; el("fType").value=S.f.type;
+  if(S.f.cat) S.fOpen[S.f.cat]=true;
+  goTab("files");
+}
+
+/* Preview Drawer + Universal File Viewer */
+var pdfState = { doc:null, page:1, pages:0, zoom:1, fit:true, mode:"canvas", url:"", token:0, renderTask:null };
+var viewerToken = 0;
+function resetPdfState(){
+  viewerToken++;
+  pdfState.token++;
+  if(pdfState.renderTask){ try{pdfState.renderTask.cancel();}catch(e){} pdfState.renderTask=null; }
+  if(pdfState.doc){ try{pdfState.doc.destroy();}catch(e){} pdfState.doc=null; }
+  pdfState.page=1; pdfState.pages=0; pdfState.zoom=1; pdfState.fit=true; pdfState.mode="canvas"; pdfState.url="";
+}
+function closeSheet(){
+  resetPdfState();
+  $sheet.classList.remove("open","is-pdf","is-wide");
+  $shade.classList.add("hide");
+  $sheet.innerHTML="";
+}
+$shade.onclick = closeSheet;
+function openPreview(id, pool){
+  S.prevList = (pool&&pool.length ? pool : getFiltered());
+  S.prevIdx = S.prevList.findIndex(function(r){return r.id===id;});
+  if(S.prevIdx<0){ var s=RECORDS.find(function(r){return r.id===id;}); if(!s)return; S.prevList=[s]; S.prevIdx=0; }
+  drawPreview();
+}
+function corsNote(url, label){
+  if(!navigator.onLine && !/^blob:/i.test(url)){
+    return "You're offline and this "+label+" file isn't cached yet. Reconnect once to cache it, or click '📂 Load Folder' to view it locally.";
+  }
+  var isFileProto = location.protocol==="file:" && url.indexOf("blob:")!==0;
+  return isFileProto
+    ? "Local file:// security blocks inline "+label+" preview. Click '📂 Load Folder' for full inline viewing, or use Download / Open Original below."
+    : "Could not load inline "+label+" preview. Use Download or Open Original below.";
+}
+function renderFallback(stage, r, url, msg){
+  if(!stage) return;
+  stage.innerHTML =
+    '<div class="fallback-card">'+
+      '<div class="fallback-ico t-'+esc(r.type)+'">'+esc(r.type)+'</div>'+
+      '<b style="font-size:15px">'+esc(r.fileName)+'</b>'+
+      '<div class="mut" style="max-width:440px;line-height:1.5">'+esc(msg)+'</div>'+
+      '<div class="mut mono">'+esc(fmtKB(r.sizeKB))+'</div>'+
+      '<div class="flex" style="margin-top:6px;justify-content:center">'+
+        '<a class="sm" style="padding:7px 14px;border-radius:10px;background:var(--glass);border:1px solid var(--edge);text-decoration:none;color:inherit;font-weight:700" href="'+url+'" download="'+esc(r.fileName)+'">⬇ Download File</a>'+
+        '<a class="sm" style="padding:7px 14px;border-radius:10px;background:var(--ui-foreground);color:var(--ui-background);text-decoration:none;font-weight:700" href="'+url+'" target="_blank" rel="noopener">Open Original ↗</a>'+
+      '</div>'+
+    '</div>';
+}
+function renderMarkdown(md){
+  var lines = String(md).replace(/\r\n/g,"\n").split("\n");
+  var out=[], inCode=false, inList=false;
+  var inline=function(s){
+    return esc(s)
+      .replace(/`([^`]+)`/g,"<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g,"<em>$1</em>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  };
+  lines.forEach(function(ln){
+    if(/^```/.test(ln)){
+      if(inList){out.push("</ul>");inList=false;}
+      if(!inCode){out.push("<pre><code>");inCode=true;} else {out.push("</code></pre>");inCode=false;}
+      return;
+    }
+    if(inCode){out.push(esc(ln)+"\n");return;}
+    var h=ln.match(/^(#{1,4})\s+(.*)/);
+    if(h){if(inList){out.push("</ul>");inList=false;}out.push("<h"+h[1].length+">"+inline(h[2])+"</h"+h[1].length+">");return;}
+    var li=ln.match(/^\s*[-*+]\s+(.*)/);
+    if(li){if(!inList){out.push("<ul>");inList=true;}out.push("<li>"+inline(li[1])+"</li>");return;}
+    if(inList){out.push("</ul>");inList=false;}
+    if(/^>\s?/.test(ln)){out.push("<blockquote>"+inline(ln.replace(/^>\s?/,""))+"</blockquote>");return;}
+    if(!ln.trim()){return;}
+    out.push("<p>"+inline(ln)+"</p>");
+  });
+  if(inCode) out.push("</code></pre>");
+  if(inList) out.push("</ul>");
+  return out.join("");
+}
+function loadDocx(r, url){
+  var stage=el("vwStage"); if(!stage) return;
+  var tok=viewerToken;
+  stage.innerHTML='<div class="pdf-status"><div class="pdf-spin"></div><div class="mono">Rendering Word document…</div></div>';
+  var ready = window.mammoth ? Promise.resolve() : loadScript(CDN_MAMMOTH);
+  ready.then(function(){
+    if(tok!==viewerToken) return null;
+    return fetchWithCache(url, "arrayBuffer", r.href);
+  }).then(function(buf){
+    if(!buf || tok!==viewerToken) return null;
+    return window.mammoth.convertToHtml({arrayBuffer:buf});
+  }).then(function(res){
+    if(!res || tok!==viewerToken || !el("vwStage")) return;
+    el("vwStage").innerHTML='<div class="docx-body">'+(res.value||'<p class="mut">(Empty document)</p>')+'</div>';
+  }).catch(function(){
+    if(tok!==viewerToken) return;
+    var msg = window.mammoth ? corsNote(url,"DOCX") : "DOCX preview library (Mammoth.js) is unavailable offline. Download or open the original file.";
+    renderFallback(el("vwStage"),r,url,msg);
+  });
+}
+function loadSheet(r, url){
+  var stage=el("vwStage"), bar=el("vwBar"); if(!stage) return;
+  var tok=viewerToken;
+  stage.innerHTML='<div class="pdf-status"><div class="pdf-spin"></div><div class="mono">Loading spreadsheet…</div></div>';
+  var renderDelimited=function(text){
+    var delim = r.type==="TSV" ? "\t" : ",";
+    var rows = text.replace(/\r\n/g,"\n").split("\n").filter(function(l){return l.length;}).slice(0,500).map(function(line){
+      var cells=[], cur="", inQ=false;
+      for(var i=0;i<line.length;i++){
+        var ch=line[i];
+        if(ch==='"'){ if(inQ&&line[i+1]==='"'){cur+='"';i++;} else inQ=!inQ; }
+        else if(ch===delim&&!inQ){ cells.push(cur); cur=""; }
+        else cur+=ch;
+      }
+      cells.push(cur);
+      return cells;
+    });
+    if(!rows.length){ stage.innerHTML='<div class="pdf-status">Empty file</div>'; return; }
+    var html='<div class="xlsx-wrap"><table><tbody>'+rows.map(function(row,ri){
+      return '<tr><td class="rn-col">'+(ri+1)+'</td>'+row.map(function(cell){return '<td>'+esc(cell)+'</td>';}).join("")+'</tr>';
+    }).join("")+'</tbody></table></div>';
+    stage.innerHTML=html;
+    if(bar) bar.innerHTML='<div class="grp"><span class="mut mono">'+rows.length+' rows shown</span></div>';
+  };
+  var isCsvTsv = r.type==="CSV"||r.type==="TSV";
+  var libReady = (window.XLSX || isCsvTsv) ? Promise.resolve() : loadScript(CDN_XLSX);
+  libReady.catch(function(){ return null; }).then(function(){
+    if(tok!==viewerToken) return;
+    if(isCsvTsv && !window.XLSX){
+      fetchWithCache(url, "text", r.href).then(function(t){
+        if(tok===viewerToken) renderDelimited(t);
+      }).catch(function(){ if(tok===viewerToken) renderFallback(el("vwStage"),r,url,corsNote(url,r.type)); });
+      return;
+    }
+    if(!window.XLSX){ renderFallback(stage,r,url,"Excel preview library (SheetJS) is unavailable offline. Download or open the original file."); return; }
+    fetchWithCache(url, "arrayBuffer", r.href).then(function(buf){
+      if(tok!==viewerToken || !el("vwStage")) return;
+      var wb = window.XLSX.read(buf,{type:"array"});
+      var names = wb.SheetNames || [];
+      if(!names.length){ el("vwStage").innerHTML='<div class="pdf-status">No sheets found</div>'; return; }
+      var drawSheet=function(name){
+        var ws = wb.Sheets[name];
+        var rows = window.XLSX.utils.sheet_to_json(ws,{header:1,defval:""});
+        var totalRows = rows.length;
+        var shown = rows.slice(0,500);
+        var maxCols = 0;
+        for(var ri=0;ri<shown.length;ri++){ if(shown[ri].length>maxCols) maxCols=shown[ri].length; }
+        if(maxCols>50) maxCols=50;
+        var colHdr=['<tr><th class="rn-col">#</th>'];
+        for(var c=0;c<maxCols;c++) colHdr.push('<th>'+window.XLSX.utils.encode_col(c)+'</th>');
+        colHdr.push('</tr>');
+        var body = new Array(shown.length);
+        for(var r2=0;r2<shown.length;r2++){
+          var rw=shown[r2], tds=['<tr><td class="rn-col">'+(r2+1)+'</td>'];
+          for(var c2=0;c2<maxCols;c2++) tds.push('<td title="'+esc(rw[c2])+'">'+esc(rw[c2])+'</td>');
+          tds.push('</tr>');
+          body[r2]=tds.join("");
+        }
+        el("vwStage").innerHTML =
+          (totalRows>500?'<div class="pdf-note">Showing first 500 of '+totalRows+' rows</div>':'')+
+          '<div class="xlsx-wrap"><table><thead>'+colHdr.join("")+'</thead><tbody>'+body.join("")+'</tbody></table></div>';
+        if(bar){
+          bar.querySelectorAll("[data-shn]").forEach(function(b){ b.classList.toggle("on",b.dataset.shn===name); });
+          var info=el("shInfo"); if(info) info.textContent=totalRows+' rows · '+maxCols+' cols';
+        }
+      };
+      if(bar){
+        bar.innerHTML =
+          '<div class="grp">'+names.map(function(n,i){return '<button data-shn="'+esc(n)+'"'+(i===0?' class="on"':'')+'>'+esc(n)+'</button>';}).join("")+'</div>'+
+          '<div class="grp"><span class="mut mono" id="shInfo"></span></div>';
+        bar.onclick=function(ev){ var b=ev.target.closest("[data-shn]"); if(b) drawSheet(b.dataset.shn); };
+      }
+      drawSheet(names[0]);
+    }).catch(function(){
+      if(tok!==viewerToken) return;
+      renderFallback(el("vwStage"),r,url,corsNote(url,r.type));
+    });
+  });
+}
+function loadText(r, url){
+  var stage=el("vwStage"), bar=el("vwBar"); if(!stage) return;
+  var tok=viewerToken;
+  var isMd = r.type==="MD"||r.type==="MARKDOWN";
+  var isJson = r.type==="JSON";
+  var isHtml = r.type==="HTML"||r.type==="HTM";
+  stage.innerHTML='<div class="pdf-status"><div class="pdf-spin"></div><div class="mono">Loading file…</div></div>';
+  fetchWithCache(url, "text", r.href).then(function(raw){
+    if(tok!==viewerToken || !el("vwStage")) return;
+    var text = raw;
+    if(isJson){ try{ text=JSON.stringify(JSON.parse(raw),null,2); }catch(e){} }
+    var wrap=true, mode=isMd?"rendered":isHtml?"preview":"raw";
+    var draw=function(){
+      if(mode==="rendered" && isMd){
+        el("vwStage").innerHTML='<div class="md-body">'+renderMarkdown(raw)+'</div>';
+      } else if(mode==="preview" && isHtml){
+        el("vwStage").innerHTML='<iframe sandbox="" title="'+esc(r.title)+'" style="width:100%;height:56vh;border:0;background:#fff" srcdoc="'+esc(raw)+'"></iframe>';
+      } else {
+        el("vwStage").innerHTML='<pre class="code-view'+(wrap?' wrap':'')+'">'+esc(text)+'</pre>';
+      }
+      if(bar){
+        var bm=el("txMode"); if(bm) bm.textContent = mode==="raw" ? (isMd?"Rendered":"Preview") : "Source";
+        var bw=el("txWrap"); if(bw) bw.classList.toggle("on",wrap);
+      }
+    };
+    if(bar){
+      bar.innerHTML =
+        '<div class="grp"><span class="mut mono">'+raw.split("\n").length+' lines · '+raw.length.toLocaleString()+' chars</span></div>'+
+        '<div class="grp">'+
+          ((isMd||isHtml)?'<button id="txMode"></button>':'')+
+          '<button id="txWrap" class="on">Wrap</button>'+
+          '<button id="txCopy">Copy</button>'+
+        '</div>';
+      if(el("txMode")) el("txMode").onclick=function(){ mode = mode==="raw" ? (isMd?"rendered":"preview") : "raw"; draw(); };
+      el("txWrap").onclick=function(){ wrap=!wrap; mode="raw"; draw(); };
+      el("txCopy").onclick=function(){
+        if(navigator.clipboard) navigator.clipboard.writeText(text).then(function(){toast("Copied to clipboard");});
+      };
+    }
+    draw();
+  }).catch(function(){
+    if(tok!==viewerToken) return;
+    renderFallback(el("vwStage"),r,url,corsNote(url,r.type));
+  });
+}
+function updatePdfBar(){
+  var pInfo=el("pdfPageInfo"), zInfo=el("pdfZoomInfo");
+  var bPrev=el("pdfPrev"), bNext=el("pdfNext"), bOut=el("pdfZoomOut"), bIn=el("pdfZoomIn"), bFit=el("pdfFit");
+  var mCan=el("pdfModeCanvas"), mNat=el("pdfModeNative");
+  var isCan = pdfState.mode==="canvas";
+  if(pInfo) pInfo.textContent = pdfState.pages ? (pdfState.page+" / "+pdfState.pages) : "—";
+  if(zInfo) zInfo.textContent = Math.round(pdfState.zoom*100)+"%";
+  if(bPrev) bPrev.disabled = !isCan || !pdfState.pages || pdfState.page<=1;
+  if(bNext) bNext.disabled = !isCan || !pdfState.pages || pdfState.page>=pdfState.pages;
+  if(bOut) bOut.disabled = !isCan || !pdfState.pages || pdfState.zoom<=0.5;
+  if(bIn) bIn.disabled = !isCan || !pdfState.pages || pdfState.zoom>=3;
+  if(bFit) bFit.disabled = !isCan || !pdfState.pages;
+  if(mCan) mCan.classList.toggle("on", isCan);
+  if(mNat) mNat.classList.toggle("on", !isCan);
+}
+function renderPdfPage(){
+  var stage=el("pdfStage"); if(!stage || !pdfState.doc || pdfState.mode!=="canvas") return;
+  var tok=pdfState.token;
+  if(pdfState.renderTask){ try{pdfState.renderTask.cancel();}catch(e){} pdfState.renderTask=null; }
+  pdfState.doc.getPage(pdfState.page).then(function(page){
+    if(tok!==pdfState.token || !el("pdfStage")) return;
+    var baseVp = page.getViewport({scale:1});
+    if(pdfState.fit){
+      var availW = Math.max(240, stage.clientWidth - 20);
+      pdfState.zoom = Math.max(0.5, Math.min(2.5, availW / baseVp.width));
+    }
+    var vp = page.getViewport({scale:pdfState.zoom});
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.floor(vp.width * dpr);
+    canvas.height = Math.floor(vp.height * dpr);
+    canvas.style.width = Math.floor(vp.width)+"px";
+    canvas.style.height = Math.floor(vp.height)+"px";
+    stage.innerHTML = "";
+    stage.appendChild(canvas);
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    pdfState.renderTask = page.render({canvasContext:ctx, viewport:vp});
+    pdfState.renderTask.promise.then(function(){
+      if(tok===pdfState.token) pdfState.renderTask=null;
+    }).catch(function(){});
+    updatePdfBar();
+  }).catch(function(){
+    if(tok===pdfState.token) showNativePdf(pdfState.url, "Could not render page with PDF.js. Showing native viewer.");
+  });
+}
+function showNativePdf(url, note){
+  pdfState.mode="native";
+  var stage=el("pdfStage"); if(!stage) return;
+  var safe=esc(url);
+  stage.innerHTML =
+    (note ? '<div class="pdf-note">'+esc(note)+'</div>' : '')+
+    '<object data="'+safe+'#view=FitH" type="application/pdf" style="width:100%;height:56vh;min-height:320px;border:0;border-radius:10px;background:#fff">'+
+      '<iframe src="'+safe+'#view=FitH" title="PDF Preview" style="width:100%;height:56vh;min-height:320px;border:0;border-radius:10px;background:#fff"></iframe>'+
+    '</object>';
+  updatePdfBar();
+}
+function loadPdfCanvas(url, fileKey){
+  pdfState.mode="canvas";
+  var stage=el("pdfStage"); if(!stage) return;
+  if(pdfState.doc){ renderPdfPage(); return; }
+  var tok=pdfState.token;
+  stage.innerHTML = '<div class="pdf-status"><div class="pdf-spin"></div><div class="mono">Loading PDF…</div></div>';
+  updatePdfBar();
+  var libReady = (window.pdfjsLib ? Promise.resolve() : loadScript(CDN_PDF))
+    .then(function(){
+      // Load worker script in main thread to avoid cross-origin Worker SecurityError
+      if(window.pdfjsWorker) return;
+      return loadScript(CDN_PDF_WORKER).catch(function(){});
+    });
+  Promise.all([libReady, fetchWithCache(url, "arrayBuffer", fileKey)]).then(function(res){
+    var buf = res[1];
+    if(!buf || tok!==pdfState.token) return null;
+    if(window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsWorker && !window.pdfjsLib.GlobalWorkerOptions.workerSrc){
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = CDN_PDF_WORKER;
+    }
+    var opts = { data: new Uint8Array(buf) };
+    if(window.pdfjsWorker) opts.disableWorker = true;
+    return window.pdfjsLib.getDocument(opts).promise;
+  }).then(function(doc){
+    if(!doc) return;
+    if(tok!==pdfState.token){ try{doc.destroy();}catch(e){} return; }
+    pdfState.doc = doc;
+    pdfState.pages = doc.numPages;
+    pdfState.page = 1;
+    pdfState.fit = true;
+    renderPdfPage();
+  }).catch(function(err){
+    if(tok!==pdfState.token) return;
+    var detail = (err && err.message) ? " ("+err.message+")" : "";
+    var msg = window.pdfjsLib
+      ? corsNote(url,"PDF") + (err && err.message==="OFFLINE_UNCACHED" ? "" : detail)
+      : "PDF.js library unavailable (offline). Showing native browser viewer.";
+    showNativePdf(url, msg);
+  });
+}
+function drawPreview(){
+  resetPdfState();
+  var r=S.prevList[S.prevIdx]; if(!r)return;
+  var url=r._url||enc(r.href);
+  var kind = getKind(r.type);
+  var isPdf = kind==="pdf";
+  var isWide = isPdf || kind==="docx" || kind==="sheet" || kind==="text";
+  var body = "";
+  var mediaCls = "sheet-media";
+  if(isPdf){
+    mediaCls += " pdf-mode";
+    body =
+      '<div class="pdf-bar">'+
+        '<div class="grp">'+
+          '<button id="pdfPrev" title="Previous page">‹</button>'+
+          '<span class="mono mut" id="pdfPageInfo" style="min-width:48px;text-align:center">—</span>'+
+          '<button id="pdfNext" title="Next page">›</button>'+
+        '</div>'+
+        '<div class="grp">'+
+          '<button id="pdfZoomOut" title="Zoom out">−</button>'+
+          '<span class="mono mut" id="pdfZoomInfo" style="min-width:42px;text-align:center">100%</span>'+
+          '<button id="pdfZoomIn" title="Zoom in">+</button>'+
+          '<button id="pdfFit" title="Fit width">Fit</button>'+
+        '</div>'+
+        '<div class="grp">'+
+          '<button id="pdfModeCanvas" class="on" title="Render with PDF.js">Canvas</button>'+
+          '<button id="pdfModeNative" title="Browser native PDF viewer">Native</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="pdf-stage" id="pdfStage"></div>';
+  } else if(kind==="image"){
+    body = '<img src="'+url+'" alt="'+esc(r.title)+'" decoding="async">';
+  } else if(kind==="video"){
+    body = '<video controls preload="metadata" src="'+url+'"></video>';
+  } else if(kind==="audio"){
+    body = '<div class="audio-card"><div class="fallback-ico t-'+esc(r.type)+'">'+esc(r.type)+'</div><b style="font-size:14px">'+esc(r.title)+'</b><audio controls src="'+url+'"></audio></div>';
+  } else if(kind==="docx" || kind==="sheet" || kind==="text"){
+    mediaCls += " viewer-mode";
+    body = '<div class="viewer-bar" id="vwBar"><div class="grp"><span class="mut mono">'+esc(r.type)+' Viewer</span></div></div><div class="viewer-stage" id="vwStage"></div>';
+  } else {
+    body = '<div id="vwStage" style="width:100%"></div>';
+  }
+  el("sheet").classList.toggle("is-pdf", isPdf);
+  el("sheet").classList.toggle("is-wide", isWide);
+  el("sheet").innerHTML =
+    '<div class="sheet-head">'+
+      '<div style="min-width:0"><b style="font-size:15px;display:block;line-height:1.3">'+esc(r.title)+'</b><span class="mut mono">'+esc(r.category)+' / '+esc(r.year)+' / '+esc(r.month)+' · '+r.type+' · '+fmtKB(r.sizeKB)+'</span></div>'+
+      '<button class="hbtn ico" id="shClose" aria-label="Close">✕</button>'+
+    '</div>'+
+    '<div class="'+mediaCls+'">'+body+'</div>'+
+    '<div class="flex" style="justify-content:space-between;margin-top:14px">'+
+      '<div class="flex"><button class="sm" id="pvPrev"'+(S.prevIdx<=0?' disabled':'')+'>‹ Prev</button><button class="sm" id="pvNext"'+(S.prevIdx>=S.prevList.length-1?' disabled':'')+'>Next ›</button><span class="mut mono">'+(S.prevIdx+1)+' / '+S.prevList.length+'</span></div>'+
+      '<div class="flex" style="gap:6px">'+
+        '<a class="sm" style="padding:6px 12px;border-radius:10px;background:var(--glass);border:1px solid var(--edge);text-decoration:none;color:inherit;font-weight:700" href="'+url+'" download="'+esc(r.fileName)+'">⬇ Download</a>'+
+        '<a class="sm" style="padding:6px 12px;border-radius:10px;background:var(--ui-foreground);color:var(--ui-background);text-decoration:none;font-weight:700" href="'+url+'" target="_blank" rel="noopener">Open Original ↗</a>'+
+      '</div>'+
+    '</div>';
+  el("sheet").classList.add("open"); el("shade").classList.remove("hide");
+  el("shClose").onclick=closeSheet;
+  el("pvPrev").onclick=function(){if(S.prevIdx>0){S.prevIdx--;drawPreview();}};
+  el("pvNext").onclick=function(){if(S.prevIdx<S.prevList.length-1){S.prevIdx++;drawPreview();}};
+  if(isPdf){
+    pdfState.url = url;
+    el("pdfPrev").onclick=function(){ if(pdfState.page>1){ pdfState.page--; renderPdfPage(); } };
+    el("pdfNext").onclick=function(){ if(pdfState.page<pdfState.pages){ pdfState.page++; renderPdfPage(); } };
+    el("pdfZoomOut").onclick=function(){ pdfState.fit=false; pdfState.zoom=Math.max(0.5, pdfState.zoom-0.2); renderPdfPage(); };
+    el("pdfZoomIn").onclick=function(){ pdfState.fit=false; pdfState.zoom=Math.min(3, pdfState.zoom+0.2); renderPdfPage(); };
+    el("pdfFit").onclick=function(){ pdfState.fit=true; renderPdfPage(); };
+    el("pdfModeCanvas").onclick=function(){ loadPdfCanvas(url, r.href); };
+    el("pdfModeNative").onclick=function(){ showNativePdf(url, ""); };
+    loadPdfCanvas(url, r.href);
+  } else if(kind==="docx"){
+    loadDocx(r, url);
+  } else if(kind==="sheet"){
+    loadSheet(r, url);
+  } else if(kind==="text"){
+    loadText(r, url);
+  } else if(kind==="other"){
+    var msg = r.type==="DOC" ? "Legacy .DOC files cannot be previewed directly in the browser. Download or open it with Word/LibreOffice."
+      : (r.type==="PPTX"||r.type==="PPT") ? "Presentation files cannot be previewed directly in the browser. Download or open the original file."
+      : "No inline preview is available for ."+r.type+" files. Use Download or Open Original below.";
+    renderFallback(el("vwStage"), r, url, msg);
+  }
+}
+
+/* CSV Export */
+function exportCSV(rows, name){
+  var hdr=["#","Category","Year","Month","Subfolder","Title","File Name","Type","Size (KB)","Path"];
+  var q=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';};
+  var csv=[hdr.map(q).join(",")].concat(rows.map(function(r){
+    return [r.id,r.category,r.year,r.month,r.subfolder,r.title,r.fileName,r.type,r.sizeKB,r.href].map(q).join(",");
+  })).join("\r\n");
+  var blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},200);
+  toast("Exported "+rows.length+" records to CSV");
+}
+el("btnCsv").onclick=function(){exportCSV(RECORDS,"SkillHub_All_Records.csv");};
+el("btnCsvFilt").onclick=function(){exportCSV(getFiltered(),"SkillHub_Filtered_Records.csv");};
+
+function drawChart(id, cfg, fb){
+  var c=el(id); if(!c)return;
+  if(window.Chart){ charts.push(new Chart(c,cfg)); }
+  else if(fb){
+    c.parentNode.classList.add("fit");
+    c.parentNode.innerHTML='<div class="svg-fallback">'+fb()+'</div>';
+  }
+}
+
+/* VIEW 1: OVERVIEW */
+function renderOverview(){
+  var sorted=catStats.slice().sort(function(a,b){return b.count-a.count;});
+  var activeCats=catStats.filter(function(c){return c.count>0;}).length;
+  var orbBg=conicFromPairs(sorted.map(function(c){return [c.count,c.col];}));
+  var maxM=Math.max.apply(null,timeStats.map(function(t){return t.count;}))||1;
+  var out=el("v-overview");
+  out.innerHTML =
+    '<div class="card hero">'+
+      '<div class="ringbox"><div class="orb" style="background:'+orbBg+'"></div><div class="big">'+TOTAL+'</div><div class="mut">files · '+catStats.length+' cats</div></div>'+
+      '<div class="hero-info">'+
+        '<div class="pill-wrap" style="margin-bottom:10px">'+
+          '<span class="pill"><i style="background:var(--rn-green)"></i>'+activeCats+' / '+catStats.length+' Active Categories</span>'+
+          '<span class="pill"><i style="background:var(--rn-blue)"></i>'+timeStats.length+' Active Month Folders</span>'+
+          '<span class="pill"><i style="background:var(--rn-purple)"></i>'+fmtSZ(TOTAL_KB)+'</span>'+
+        '</div>'+
+        '<div class="pill-wrap" style="margin-bottom:12px">'+sorted.map(function(c){
+          return '<button class="pill click" data-ovc="'+esc(c.name)+'"><i style="background:'+c.col+'"></i>'+esc(c.name)+' '+c.count+'</button>';
+        }).join("")+'</div>'+
+        '<div class="flex" style="gap:7px">'+
+          '<a class="sm" style="padding:7px 13px;border-radius:12px;background:var(--ui-foreground);color:var(--ui-background);font-weight:700;text-decoration:none" href="https://github.com/saicharan-bhuthkuri/SkillHub" target="_blank" rel="noopener">GitHub Repo ↗</a>'+
+          '<button class="sm" id="ovLoad">📂 Load Local Folder</button>'+
+          '<button class="sm" id="ovBrowse">Browse Catalog →</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="kpis">'+
+      [['Total Files',TOTAL,'Across '+timeStats.length+' month folders','--rn-blue'],['Categories',catStats.length,activeCats+' active · '+(catStats.length-activeCats)+' ready','--rn-purple'],['Years Tracked',years.length,years.join(', ')||'—','--rn-green'],['Total Storage',fmtSZ(TOTAL_KB),fmtKB(TOTAL_KB),'--rn-cyan'],['File Formats',fmtStats.length,fmtStats[0]?fmtStats[0].type+' leads ('+fmtStats[0].count+')':'—','--rn-pink'],['Top Category',sorted[0]?sorted[0].count:0,sorted[0]?sorted[0].name+' ('+sorted[0].share.toFixed(1)+'%)':'—','--rn-orange']].map(function(k){
+        return '<div class="card" style="--kc:var('+k[3]+')"><span class="mut">'+esc(k[0])+'</span><b class="kv">'+esc(k[1])+'</b><span class="mut">'+esc(k[2])+'</span></div>';
+      }).join("")+
+    '</div>'+
+    '<div class="cgrid">'+catStats.map(function(c){
+      return '<div class="card ccard'+(c.count===0?' empty':'')+'" style="--cc:'+c.col+'" data-ovc="'+esc(c.name)+'">'+
+        '<div class="flex" style="justify-content:space-between"><span class="pill" style="font-size:11px;padding:3px 9px"><i style="background:'+c.col+'"></i>'+esc(c.name)+'</span><span class="mut mono">'+c.share.toFixed(1)+'%</span></div>'+
+        '<div class="cv">'+c.count+' <span class="mut" style="font-size:12px;font-weight:500">file'+(c.count===1?'':'s')+'</span></div>'+
+        '<span class="strip thin"><i style="width:'+Math.max(c.count?4:0,c.share).toFixed(1)+'%;background:'+c.col+'"></i></span>'+
+        '<div class="flex" style="justify-content:space-between;margin-top:2px"><span class="mut mono">'+fmtSZ(c.sizeKB)+'</span><span class="mut">'+(c.count?c.months+' month'+(c.months===1?'':'s'):'Ready for entries')+'</span></div>'+
+      '</div>';
+    }).join("")+'</div>'+
+    '<div class="two">'+
+      '<div class="card"><div class="card-head"><div><b>Chronological Activity</b><span class="mut">Click any month to filter Catalog</span></div><button class="sm" id="ovTime">Full Matrix →</button></div>'+
+        timeStats.map(function(t){
+          return '<div class="goal" style="cursor:pointer" data-ovm="'+esc(t.year+'|'+t.month)+'"><div class="goal-top"><span>'+esc(t.month+' '+t.year)+'</span><span class="mono"><b>'+t.count+'</b> <span class="mut">('+fmtSZ(t.sizeKB)+')</span></span></div><span class="strip"><i style="width:'+(t.count/maxM*100).toFixed(1)+'%;background:linear-gradient(90deg,var(--rn-accent),var(--rn-purple))"></i></span></div>';
+        }).join("")+
+      '</div>'+
+      '<div class="card"><div class="card-head"><div><b>Format Breakdown</b><span class="mut">Click any file type to filter Catalog</span></div></div>'+
+        fmtStats.map(function(f){
+          var maxF=fmtStats[0].count||1;
+          return '<div class="goal" style="cursor:pointer" data-ovf="'+esc(f.type)+'"><div class="goal-top"><span class="tbadge t-'+f.type+'">'+f.type+'</span><span class="mono">'+f.count+' files ('+f.share.toFixed(1)+'%) · '+fmtSZ(f.sizeKB)+'</span></div><span class="strip"><i style="width:'+Math.max(3,f.count/maxF*100).toFixed(1)+'%;background:'+f.col+'"></i></span></div>';
+        }).join("")+
+      '</div>'+
+    '</div>';
+  out.querySelectorAll("[data-ovc]").forEach(function(b){ b.onclick=function(){jumpCatalog({cat:b.dataset.ovc});}; });
+  out.querySelectorAll("[data-ovm]").forEach(function(b){ b.onclick=function(){var p=b.dataset.ovm.split("|"); jumpCatalog({year:p[0],month:p[1]});}; });
+  out.querySelectorAll("[data-ovf]").forEach(function(b){ b.onclick=function(){jumpCatalog({type:b.dataset.ovf});}; });
+  el("ovLoad").onclick=function(){el("dirInput").click();};
+  el("ovBrowse").onclick=function(){goTab("files");};
+  el("ovTime").onclick=function(){goTab("time");};
+}
+
+/* VIEW 2: CATEGORIES */
+function renderCats(){
+  var isSize=S.catMetric==="size";
+  var sorted=catStats.slice().sort(function(a,b){return isSize?b.sizeKB-a.sizeKB:b.count-a.count;});
+  var sk=S.catSort.k, sm=S.catSort.d==="asc"?1:-1;
+  var trows=catStats.slice().sort(function(a,b){return typeof a[sk]==="string"?a[sk].localeCompare(b[sk])*sm:(a[sk]-b[sk])*sm;});
+  var sCls=function(k){return "sort"+(sk===k?" "+S.catSort.d:"");};
+  var maxCnt=Math.max.apply(null,catStats.map(function(c){return c.count;}))||1;
+  var out=el("v-cats");
+  out.innerHTML =
+    '<div class="flex" style="justify-content:space-between;margin-bottom:13px">'+
+      '<div class="seg"><button class="'+(isSize?"":"on")+'" data-cm="count">By File Count</button><button class="'+(isSize?"on":"")+'" data-cm="size">By Storage Size</button></div>'+
+      '<span class="mut mono">Total: '+TOTAL+' files · '+fmtSZ(TOTAL_KB)+'</span>'+
+    '</div>'+
+    '<div class="two">'+
+      '<div class="card"><div class="card-head"><div><b>'+(isSize?"Storage by Category (MB)":"Files by Category")+'</b><span class="mut">Click a bar to filter Catalog</span></div></div><div class="box tall"><canvas id="cBar"></canvas></div></div>'+
+      '<div class="card"><div class="card-head"><div><b>Category Share</b><span class="mut">Hover or click segments</span></div></div><div class="box tall"><canvas id="cDonut"></canvas></div></div>'+
+    '</div>'+
+    '<div class="card" style="padding:8px 4px 4px"><div class="twrap"><table><thead><tr>'+
+      '<th class="'+sCls("name")+'" data-cs="name">Category</th>'+
+      '<th class="'+sCls("count")+' r" data-cs="count">Files</th>'+
+      '<th style="min-width:110px">Volume</th>'+
+      '<th class="'+sCls("share")+' r" data-cs="share">Share</th>'+
+      '<th class="'+sCls("sizeKB")+' r" data-cs="sizeKB">Size</th>'+
+      '<th class="'+sCls("sizeShare")+' r" data-cs="sizeShare">Size %</th>'+
+      '<th class="'+sCls("months")+' c" data-cs="months">Months</th><th></th>'+
+    '</tr></thead><tbody>'+trows.map(function(c){
+      return '<tr>'+
+        '<td><span class="pill"><i style="background:'+c.col+'"></i>'+esc(c.name)+'</span></td>'+
+        '<td class="r mono b">'+c.count+'</td>'+
+        '<td><span class="strip"><i style="width:'+(c.count/maxCnt*100).toFixed(1)+'%;background:'+c.col+'"></i></span></td>'+
+        '<td class="r mono">'+c.share.toFixed(1)+'%</td>'+
+        '<td class="r mono">'+fmtSZ(c.sizeKB)+'</td>'+
+        '<td class="r mono">'+c.sizeShare.toFixed(1)+'%</td>'+
+        '<td class="c mono">'+c.months+'</td>'+
+        '<td class="r"><button class="sm" data-jc="'+esc(c.name)+'">View</button></td>'+
+      '</tr>';
+    }).join("")+'</tbody><tfoot><tr>'+
+      '<td>TOTAL · '+catStats.length+' Categories</td><td class="r mono">'+TOTAL+'</td><td></td><td class="r mono">100.0%</td><td class="r mono">'+fmtSZ(TOTAL_KB)+'</td><td class="r mono">100.0%</td><td class="c mono">'+timeStats.length+'</td><td></td>'+
+    '</tr></tfoot></table></div></div>';
+
+  out.querySelectorAll("[data-cm]").forEach(function(b){b.onclick=function(){S.catMetric=b.dataset.cm;renderCats();};});
+  out.querySelectorAll("[data-jc]").forEach(function(b){b.onclick=function(){jumpCatalog({cat:b.dataset.jc});};});
+  out.querySelectorAll("[data-cs]").forEach(function(th){th.onclick=function(){
+    var k=th.dataset.cs; S.catSort=S.catSort.k===k?{k:k,d:S.catSort.d==="asc"?"desc":"asc"}:{k:k,d:k==="name"?"asc":"desc"}; renderCats();
+  };});
+
+  killCharts();
+  var mut=rgb("var(--ui-muted-foreground)"), line=rgb("var(--ui-border)");
+  var labels=sorted.map(function(c){return c.name;});
+  var vals=sorted.map(function(c){return isSize?Number((c.sizeKB/1024).toFixed(2)):c.count;});
+  var cols=sorted.map(function(c){return rgb(c.col);});
+  drawChart("cBar",{
+    type:"bar",data:{labels:labels,datasets:[{label:isSize?"MB":"Files",data:vals,backgroundColor:cols,borderRadius:8,borderSkipped:false}]},
+    options:{indexAxis:"y",maintainAspectRatio:false,onClick:function(e,els){if(els.length)jumpCatalog({cat:sorted[els[0].index].name});},plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{color:mut},grid:{color:line}},y:{ticks:{color:mut},grid:{display:false}}}}
+  },function(){
+    var mv=Math.max.apply(null,vals)||1;
+    return sorted.map(function(c,i){
+      var pct=isSize?c.sizeShare:c.share;
+      return '<div class="fb-row" data-jc="'+esc(c.name)+'"><div class="goal-top"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:'+c.col+'"></i>'+esc(c.name)+'</span><span class="mono"><b>'+vals[i]+(isSize?' MB':'')+'</b> <span class="mut">('+pct.toFixed(1)+'%)</span></span></div><span class="strip"><i style="width:'+Math.max(vals[i]?2:0,vals[i]/mv*100)+'%;background:'+c.col+'"></i></span></div>';
+    }).join("");
+  });
+  drawChart("cDonut",{
+    type:"doughnut",data:{labels:labels,datasets:[{data:vals,backgroundColor:cols,borderWidth:0,borderRadius:6}]},
+    options:{maintainAspectRatio:false,cutout:"66%",onClick:function(e,els){if(els.length)jumpCatalog({cat:sorted[els[0].index].name});},plugins:{legend:{position:"right",labels:{color:mut,boxWidth:10}}}}
+  },function(){
+    return '<div class="fb-donut">'+
+      '<div class="ringbox" style="width:168px;height:168px"><div class="orb" style="background:'+conicFromPairs(sorted.map(function(c,i){return [vals[i],c.col];}))+'"></div><div class="big" style="font-size:26px">'+(isSize?fmtSZ(TOTAL_KB).replace(' MB','M'):TOTAL)+'</div><div class="mut">'+(isSize?'total size':'total files')+'</div></div>'+
+      '<div class="fb-legend">'+sorted.map(function(c,i){
+        var pct=isSize?c.sizeShare:c.share;
+        return '<div class="fb-leg-item" data-jc="'+esc(c.name)+'"><span class="fb-leg-left"><i style="background:'+c.col+'"></i>'+esc(c.name)+'</span><span class="mono"><b>'+vals[i]+(isSize?'M':'')+'</b> <span class="mut">'+pct.toFixed(1)+'%</span></span></div>';
+      }).join("")+'</div>'+
+    '</div>';
+  });
+  out.querySelectorAll(".fb-row[data-jc], .fb-leg-item[data-jc]").forEach(function(b){b.onclick=function(){jumpCatalog({cat:b.dataset.jc});};});
+}
+
+/* VIEW 3: TIMELINE & MATRIX */
+function renderTime(){
+  var maxCell=1;
+  timeStats.forEach(function(t){catStats.forEach(function(c){var n=t.byCat[c.name]||0;if(n>maxCell)maxCell=n;});});
+  var out=el("v-time");
+  out.innerHTML =
+    '<div class="card"><div class="card-head"><div><b>Monthly Volume Stacked by Category</b><span class="mut">Click any stacked bar to jump to Catalog</span></div></div><div class="box tall"><canvas id="cTime"></canvas></div></div>'+
+    '<div class="card" style="padding:14px 4px 8px"><div style="padding:0 14px 10px"><b style="font-size:15px">Year / Month × Category Matrix</b> <span class="mut">Click any cell to filter File Catalog</span></div>'+
+      '<div class="twrap"><table class="hm"><thead><tr><th class="hmn">Year / Month</th>'+
+        catStats.map(function(c){return '<th><span class="pill" style="padding:2px 8px;font-size:10.5px"><i style="background:'+c.col+'"></i>'+esc(shortCat(c.name))+'</span></th>';}).join("")+
+      '<th>Total</th></tr></thead><tbody>'+
+        timeStats.map(function(t){
+          return '<tr><td class="hmn">'+esc(t.month+' '+t.year)+'</td>'+
+            catStats.map(function(c){
+              var n=t.byCat[c.name]||0;
+              if(!n) return '<td><button class="hmb z" disabled>·</button></td>';
+              var a=0.25+Math.sqrt(n/maxCell)*0.7;
+              return '<td><button class="hmb" style="background:color-mix(in srgb,var(--rn-accent) '+Math.round(a*100)+'%,transparent);color:'+(a>0.52?'#fff':'var(--ui-foreground)')+'" data-tm="'+esc(c.name+'|'+t.year+'|'+t.month)+'">'+n+'</button></td>';
+            }).join("")+
+          '<td class="mono b">'+t.count+'</td></tr>';
+        }).join("")+
+      '</tbody><tfoot><tr><td class="hmn">Category Total</td>'+
+        catStats.map(function(c){return '<td class="mono">'+c.count+'</td>';}).join("")+
+      '<td class="mono">'+TOTAL+'</td></tr></tfoot></table></div>'+
+    '</div>';
+
+  out.querySelectorAll("[data-tm]").forEach(function(b){b.onclick=function(){var p=b.dataset.tm.split("|");jumpCatalog({cat:p[0],year:p[1],month:p[2]});};});
+  killCharts();
+  var mut=rgb("var(--ui-muted-foreground)"), line=rgb("var(--ui-border)");
+  var datasets=catStats.filter(function(c){return c.count>0;}).map(function(c){
+    return {label:c.name,data:timeStats.map(function(t){return t.byCat[c.name]||0;}),backgroundColor:rgb(c.col),borderRadius:5};
+  });
+  drawChart("cTime",{
+    type:"bar",data:{labels:timeStats.map(function(t){return t.month.slice(0,3)+' '+t.year;}),datasets:datasets},
+    options:{maintainAspectRatio:false,onClick:function(e,els){if(els.length){var t=timeStats[els[0].index];jumpCatalog({year:t.year,month:t.month,cat:datasets[els[0].datasetIndex].label});}},scales:{x:{stacked:true,ticks:{color:mut},grid:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{color:mut},grid:{color:line}}},plugins:{legend:{labels:{color:mut,boxWidth:10}}}}
+  },function(){
+    var mx=Math.max.apply(null,timeStats.map(function(t){return t.count;}))||1;
+    var active=catStats.filter(function(c){return c.count>0;});
+    var leg='<div class="fb-stack-leg">'+active.map(function(c){return '<span class="pill" style="font-size:10.5px;padding:2px 8px"><i style="background:'+c.col+'"></i>'+esc(c.name)+'</span>';}).join("")+'</div>';
+    return leg+timeStats.map(function(t){
+      var segs=active.map(function(c){
+        var n=t.byCat[c.name]||0;
+        if(!n) return '';
+        return '<i style="width:'+(n/mx*100).toFixed(1)+'%;background:'+c.col+'" title="'+esc(c.name)+': '+n+'"></i>';
+      }).join("");
+      return '<div class="fb-row" data-tf="'+esc(t.year+'|'+t.month)+'"><div class="goal-top"><span>'+esc(t.month+' '+t.year)+'</span><span class="mono"><b>'+t.count+'</b> <span class="mut">('+fmtSZ(t.sizeKB)+')</span></span></div><span class="strip" style="height:12px">'+segs+'</span></div>';
+    }).join("");
+  });
+  out.querySelectorAll(".fb-row[data-tf]").forEach(function(b){b.onclick=function(){var p=b.dataset.tf.split("|");jumpCatalog({year:p[0],month:p[1]});};});
+}
+
+/* VIEW 4: FILE CATALOG */
+function initDropdowns(){
+  el("fCat").innerHTML='<option value="">All Categories ('+catStats.length+')</option>'+catStats.map(function(c){return '<option value="'+esc(c.name)+'">'+esc(c.name)+' ('+c.count+')</option>';}).join("");
+  el("fYear").innerHTML='<option value="">All Years ('+years.length+')</option>'+years.map(function(y){return '<option value="'+esc(y)+'">'+esc(y)+'</option>';}).join("");
+  el("fMonth").innerHTML='<option value="">All Months ('+months.length+')</option>'+months.map(function(m){return '<option value="'+esc(m)+'">'+esc(m)+'</option>';}).join("");
+  el("fType").innerHTML='<option value="">All Types ('+fmtStats.length+')</option>'+fmtStats.map(function(f){return '<option value="'+esc(f.type)+'">'+esc(f.type)+' ('+f.count+')</option>';}).join("");
+}
+function getFiltered(){
+  var q=S.f.q.trim().toLowerCase();
+  var list=RECORDS.filter(function(r){
+    if(S.f.cat && r.category!==S.f.cat) return false;
+    if(S.f.year && r.year!==S.f.year) return false;
+    if(S.f.month && r.month!==S.f.month) return false;
+    if(S.f.type && r.type!==S.f.type) return false;
+    if(q && r._q.indexOf(q)<0) return false;
+    return true;
+  });
+  var pair=(S.fView==="flat"?S.flatSort.k+"-"+S.flatSort.d:S.f.sort).split("-");
+  var k=pair[0], m=pair[1]==="asc"?1:-1;
+  return list.sort(function(a,b){
+    if(k==="id") return (a.id-b.id)*m;
+    if(k==="size"||k==="sizeKB") return (a.sizeKB-b.sizeKB)*m;
+    if(k==="title") return a.title.localeCompare(b.title)*m;
+    if(k==="category") return a.category.localeCompare(b.category)*m;
+    if(k==="month") return (a.year.localeCompare(b.year)||mIdx(a.month)-mIdx(b.month))*m;
+    if(k==="type") return a.type.localeCompare(b.type)*m;
+    return a.id-b.id;
+  });
+}
+function fileRow(r, showCat){
+  var url=r._url||enc(r.href);
+  return '<tr>'+
+    '<td class="c mono mut">'+r.id+'</td>'+
+    (showCat?'<td><span class="pill" style="font-size:10.5px;padding:2px 8px"><i style="background:'+catColor(r.category)+'"></i>'+esc(r.category)+'</span></td>':'')+
+    '<td class="mono mut" style="white-space:nowrap">'+esc(r.year+' / '+r.month)+'</td>'+
+    '<td style="max-width:420px"><a class="doc-t" href="'+url+'" target="_blank" rel="noopener">'+esc(r.title)+'</a><span class="doc-s">'+esc(r.subfolder?r.subfolder+' · ':'')+esc(r.fileName)+'</span></td>'+
+    '<td class="c"><span class="tbadge t-'+r.type+'">'+r.type+'</span></td>'+
+    '<td class="r mono" style="white-space:nowrap">'+fmtKB(r.sizeKB)+'</td>'+
+    '<td class="r" style="white-space:nowrap"><button class="sm" data-pv="'+r.id+'" title="Preview inline">👁</button> <a class="sm" style="display:inline-flex;padding:5px 9px;border-radius:10px;background:var(--glass);border:1px solid var(--edge);text-decoration:none;color:inherit;font-weight:600" href="'+url+'" target="_blank" rel="noopener">↗</a></td>'+
+  '</tr>';
+}
+function renderFiles(){
+  var list=getFiltered();
+  var kb=0;
+  for(var i=0;i<list.length;i++) kb+=list[i].sizeKB;
+  var hasF=!!(S.f.q||S.f.cat||S.f.year||S.f.month||S.f.type);
+  $fCount.textContent=list.length+" / "+TOTAL+" · "+fmtSZ(kb);
+  var chips=[];
+  if(S.f.q) chips.push(["q",'“'+S.f.q+'”']);
+  if(S.f.cat) chips.push(["cat",S.f.cat]);
+  if(S.f.year) chips.push(["year",S.f.year]);
+  if(S.f.month) chips.push(["month",S.f.month]);
+  if(S.f.type) chips.push(["type",S.f.type]);
+  $fChips.innerHTML=chips.map(function(c){return '<button class="pill active click" style="padding:2px 9px;font-size:11px" data-clr="'+c[0]+'">'+esc(c[1])+' ×</button>';}).join("")+(chips.length?'<button class="sm" id="clrAll">Reset</button>':'');
+  el("btnExpCat").classList.toggle("hide",S.fView!=="grouped");
+  el("btnColCat").classList.toggle("hide",S.fView!=="grouped");
+
+  if(!list.length){
+    $filesOut.innerHTML='<div class="card" style="text-align:center;padding:42px"><b style="font-size:16px">No matching files</b><div class="mut" style="margin:6px 0 14px">Try changing your search or clearing filters.</div><button class="on" id="noResRst">Reset Filters</button></div>';
+    return;
+  }
+  if(S.fView==="flat"){
+    var sCls=function(k){return "sort"+(S.flatSort.k===k?" "+S.flatSort.d:"");};
+    $filesOut.innerHTML='<div class="card" style="padding:8px 4px 4px"><div class="twrap"><table><thead><tr>'+
+      '<th class="'+sCls("id")+' c" data-fs="id">#</th><th class="'+sCls("category")+'" data-fs="category">Category</th><th class="'+sCls("month")+'" data-fs="month">Year / Month</th><th class="'+sCls("title")+'" data-fs="title">File</th><th class="'+sCls("type")+' c" data-fs="type">Type</th><th class="'+sCls("sizeKB")+' r" data-fs="sizeKB">Size</th><th class="r">Open</th>'+
+    '</tr></thead><tbody>'+list.map(function(r){return fileRow(r,true);}).join("")+'</tbody></table></div></div>';
+  } else {
+    var byCat={};
+    for(var j=0;j<list.length;j++){
+      var r=list[j];
+      var g=byCat[r.category]||(byCat[r.category]={items:[],kb:0});
+      g.items.push(r); g.kb+=r.sizeKB;
+    }
+    $filesOut.innerHTML=catStats.map(function(c){
+      var g=byCat[c.name];
+      if(!g) return "";
+      var open=hasF||!!S.fOpen[c.name];
+      return '<div class="acc'+(open?" open":"")+'" data-ac="'+esc(c.name)+'">'+
+        '<button class="acc-h">'+
+          '<div class="flex" style="gap:10px"><span class="chev">▶</span><i style="width:9px;height:9px;border-radius:50%;background:'+c.col+';display:inline-block"></i><b style="font-size:14.5px">'+esc(c.name)+'</b></div>'+
+          '<span class="mut mono"><b>'+g.items.length+'</b> files · '+fmtSZ(g.kb)+'</span>'+
+        '</button>'+
+        '<div class="acc-b"><div class="twrap"><table><thead><tr><th class="c">#</th><th>Year / Month</th><th>File</th><th class="c">Type</th><th class="r">Size</th><th class="r">Open</th></tr></thead><tbody>'+
+          g.items.map(function(r){return fileRow(r,false);}).join("")+
+        '</tbody></table></div></div>'+
+      '</div>';
+    }).join("");
+  }
+}
+
+/* Delegated Event Handlers (zero per-render listener churn) */
+$fChips.onclick=function(e){
+  var b=e.target.closest("[data-clr]");
+  if(b){
+    var k=b.dataset.clr; S.f[k]="";
+    if(k==="q") $fSearch.value="";
+    else if(k==="cat") $fCat.value="";
+    else if(k==="year") $fYear.value="";
+    else if(k==="month") $fMonth.value="";
+    else if(k==="type") $fType.value="";
+    renderFiles(); return;
+  }
+  if(e.target.closest("#clrAll")) jumpCatalog({});
+};
+$filesOut.onclick=function(e){
+  var pv=e.target.closest("[data-pv]");
+  if(pv){ openPreview(Number(pv.dataset.pv)); return; }
+  var fs=e.target.closest("[data-fs]");
+  if(fs){
+    var k=fs.dataset.fs;
+    S.flatSort=S.flatSort.k===k?{k:k,d:S.flatSort.d==="asc"?"desc":"asc"}:{k:k,d:k==="sizeKB"?"desc":"asc"};
+    renderFiles(); return;
+  }
+  var ah=e.target.closest(".acc-h");
+  if(ah){
+    var a=ah.parentNode, c=a.dataset.ac, o=!a.classList.contains("open");
+    a.classList.toggle("open",o); S.fOpen[c]=o; return;
+  }
+  if(e.target.closest("#noResRst")) jumpCatalog({});
+};
+
+/* Wire Controls (debounced search) */
+var searchT;
+$fSearch.oninput=function(e){
+  S.f.q=e.target.value;
+  clearTimeout(searchT);
+  searchT=setTimeout(renderFiles,90);
+};
+$fCat.onchange=function(e){S.f.cat=e.target.value;renderFiles();};
+$fYear.onchange=function(e){S.f.year=e.target.value;renderFiles();};
+$fMonth.onchange=function(e){S.f.month=e.target.value;renderFiles();};
+$fType.onchange=function(e){S.f.type=e.target.value;renderFiles();};
+el("fSort").onchange=function(e){S.f.sort=e.target.value;var p=e.target.value.split("-");S.flatSort={k:p[0]==="size"?"sizeKB":p[0],d:p[1]};renderFiles();};
+document.querySelectorAll("[data-fview]").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("[data-fview]").forEach(function(x){x.classList.remove("on");});
+  b.classList.add("on"); S.fView=b.dataset.fview; renderFiles();
+};});
+el("btnExpCat").onclick=function(){catStats.forEach(function(c){S.fOpen[c.name]=true;});renderFiles();};
+el("btnColCat").onclick=function(){S.fOpen={};renderFiles();};
+
+document.addEventListener("keydown",function(e){
+  if(el("sheet").classList.contains("open")){
+    if(e.key==="Escape") closeSheet();
+    else if(e.key==="ArrowLeft"&&el("pvPrev")&&S.prevIdx>0){S.prevIdx--;drawPreview();}
+    else if(e.key==="ArrowRight"&&el("pvNext")&&S.prevIdx<S.prevList.length-1){S.prevIdx++;drawPreview();}
+    return;
+  }
+  if(e.key==="/"&&["INPUT","SELECT","TEXTAREA"].indexOf(document.activeElement.tagName)<0){
+    e.preventDefault(); goTab("files"); setTimeout(function(){el("fSearch").focus();},120);
+  }
+});
+
+function render(){
+  if(charts.length) killCharts();
+  persistUIState();
+  $title.innerHTML=esc(TITLES[S.view][0])+'<span class="mut">'+esc(sourceLabel)+'</span>';
+  if(S.view==="overview") renderOverview();
+  else if(S.view==="cats") renderCats();
+  else if(S.view==="time") renderTime();
+  else if(S.view==="files") renderFiles();
+}
+
+restoreUIState();
+recompute();
+initDropdowns();
+$fSearch.value=S.f.q; $fCat.value=S.f.cat; $fYear.value=S.f.year; $fMonth.value=S.f.month; $fType.value=S.f.type;
+document.querySelectorAll("[data-fview]").forEach(function(b){ b.classList.toggle("on", b.dataset.fview===S.fView); });
+updateNetUI();
+goTab(S.view||"overview");
+})();
+</script>
+</body>
+</html>
