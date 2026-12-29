@@ -522,9 +522,9 @@ kbd{
           <div class="flex" style="gap:6px">
             <button class="sm" id="btnStarFilt" aria-pressed="false" title="Show only starred files">☆ Starred</button>
             <div class="seg" role="group" aria-label="Catalog layout">
-              <button class="on" data-fview="grouped">Grouped</button>
-              <button data-fview="flat">Flat</button>
-              <button data-fview="grid">Grid</button>
+              <button class="on" data-fview="grouped" title="Grouped View (Ctrl+Shift+G)">Grouped</button>
+              <button data-fview="flat" title="Flat View (Ctrl+Shift+F)">Flat</button>
+              <button data-fview="grid" title="Grid View (Ctrl+G)">Grid</button>
             </div>
             <button class="sm" id="btnExpCat">Expand</button>
             <button class="sm" id="btnColCat">Collapse</button>
@@ -595,6 +595,8 @@ kbd{
         <span>Go to Categories</span><span><kbd>Ctrl</kbd>+<kbd>D</kbd></span>
         <span>Go to Timeline</span><span><kbd>Ctrl</kbd>+<kbd>T</kbd></span>
         <span>Go to File Catalog</span><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></span>
+        <span>Switch to Grouped View</span><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></span>
+        <span>Switch to Flat View</span><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></span>
         <span>Switch to Grid View</span><span><kbd>Ctrl</kbd>+<kbd>G</kbd></span>
         <span>Show Starred Files</span><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span>
         <span>Toggle Light / Dark Theme</span><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></span>
@@ -1958,9 +1960,9 @@ function focusFileSearch(){
   goTab("files");
   setTimeout(function(){ $fSearch.focus(); $fSearch.select(); }, 90);
 }
-function switchGridView(){
-  S.fView="grid";
-  document.querySelectorAll("[data-fview]").forEach(function(x){ x.classList.toggle("on", x.dataset.fview==="grid"); });
+function switchFileView(mode){
+  S.fView = mode;
+  document.querySelectorAll("[data-fview]").forEach(function(x){ x.classList.toggle("on", x.dataset.fview===mode); });
   goTab("files");
 }
 function buildCmdItems(q){
@@ -1972,7 +1974,9 @@ function buildCmdItems(q){
     {grp:"Quick Actions", label:"Go to File Catalog", sub:"Ctrl+Shift+C", run:function(){goTab("files");}},
     {grp:"Quick Actions", label:"Search Files", sub:"Ctrl+F", run:focusFileSearch},
     {grp:"Quick Actions", label:"Show Starred Files", sub:"Ctrl+Shift+S", run:function(){S.f.star=true;goTab("files");}},
-    {grp:"Quick Actions", label:"Switch to Grid View", sub:"Ctrl+G", run:switchGridView},
+    {grp:"Quick Actions", label:"Switch to Grouped View", sub:"Ctrl+Shift+G", run:function(){switchFileView("grouped");}},
+    {grp:"Quick Actions", label:"Switch to Flat View", sub:"Ctrl+Shift+F", run:function(){switchFileView("flat");}},
+    {grp:"Quick Actions", label:"Switch to Grid View", sub:"Ctrl+G", run:function(){switchFileView("grid");}},
     {grp:"Quick Actions", label:"Open / Load Local Folder", sub:"Ctrl+O", run:function(){el("dirInput").click();}},
     {grp:"Quick Actions", label:"Toggle Light / Dark Theme", sub:"Ctrl+Shift+L", run:function(){el("btnTheme").click();}},
     {grp:"Quick Actions", label:"Export All Records (CSV)", sub:"Ctrl+E", run:function(){exportCSV(RECORDS,"SkillHub_All_Records.csv");}},
@@ -2042,7 +2046,9 @@ document.addEventListener("keydown",function(e){
     if(k==="d" && !e.shiftKey){ e.preventDefault(); closeCmd(); closeKbd(); goTab("cats"); return; }
     if(k==="t" && !e.shiftKey){ e.preventDefault(); closeCmd(); closeKbd(); goTab("time"); return; }
     if(k==="c" && e.shiftKey){ e.preventDefault(); closeCmd(); closeKbd(); goTab("files"); return; }
-    if(k==="g" && !e.shiftKey){ e.preventDefault(); closeCmd(); closeKbd(); switchGridView(); return; }
+    if(k==="g" && e.shiftKey){ e.preventDefault(); closeCmd(); closeKbd(); switchFileView("grouped"); return; }
+    if(k==="f" && e.shiftKey){ e.preventDefault(); closeCmd(); closeKbd(); switchFileView("flat"); return; }
+    if(k==="g" && !e.shiftKey){ e.preventDefault(); closeCmd(); closeKbd(); switchFileView("grid"); return; }
     if(k==="s" && e.shiftKey){ e.preventDefault(); closeCmd(); closeKbd(); S.f.star=true; goTab("files"); return; }
     if(k==="l" && e.shiftKey){ e.preventDefault(); el("btnTheme").click(); return; }
     if(k==="r" && !e.shiftKey){ e.preventDefault(); flushSync(true); return; }
